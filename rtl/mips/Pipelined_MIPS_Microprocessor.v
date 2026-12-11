@@ -1,19 +1,29 @@
 // =============================================================================
 // Pipelined_MIPS_Microprocessor.v
-// 5-Stage Pipelined MIPS Processor with 2-Bit Dynamic Branch Predictor & Hazard Unit
+// Structural Top-Level 5-Stage Pipelined MIPS Processor Core
 // Stages: IF -> ID -> EX -> MEM -> WB
-// Features: Dynamic Branch Prediction, Data Forwarding, Load-Use & Branch Stalling
+// Features:
+//   - Dual Harvard Bus Interfaces (AHB-Lite I-Bus & MEM-stage System Bus)
+//   - 2-Bit Dynamic Branch Predictor with Early ID-Stage Resolution
+//   - Hazard Detection & Full Data Forwarding (EX/MEM/WB)
+//   - Coprocessor 0 (CP0) Exception & Hardware Interrupt Support
 // =============================================================================
 
-module Pipelined_MIPS_Microprocessor #(
-    parameter IM_START_ADDR = 32'h0000_0000,
-    parameter IM_END_ADDR   = 32'h0000_0FFF
-)(
+module Pipelined_MIPS_Microprocessor (
     input  wire        reset,
     input  wire        clock,
     input  wire        hardware_interrupt,
 
-    // Memory stage outputs (to AHB Decoder)
+    // Instruction Bus (I-Bus / AHB-Lite Master Interface from IF stage)
+    output wire [31:0] IBus_HADDR,
+    output wire [1:0]  IBus_HTRANS,
+    output wire [2:0]  IBus_HSIZE,
+    output wire        IBus_HWRITE,
+    input  wire [31:0] IBus_HRDATA,
+    input  wire        IBus_HREADY,
+    input  wire        IBus_HRESP,
+
+    // System Bus (D-Bus / MEM stage outputs to AHB Decoder)
     output wire [31:0] MemAddrM,
     output wire [31:0] MemWriteDataM,
     output wire        MemWriteM_out,
@@ -21,84 +31,90 @@ module Pipelined_MIPS_Microprocessor #(
     output wire [1:0]  MemSizeM_out,
     output wire        MemUnsignedM_out,
 
-    // Memory read data from Slave MUX (into WB stage)
+    // System Bus read data from Slave MUX (into WB stage)
     input  wire [31:0] MemReadDataW
 );
 
     // =========================================================================
-    // Hazard & Branch Prediction Wires
+    // Inter-Stage & Control Wires
     // =========================================================================
+    // IF Stage Wires
+    wire [31:0] PCInput, PCF, PCPlus4F;
+    wire [31:0] InstrF = IBus_HRDATA;
+
+    // ID Stage Wires
+    wire [31:0] PCD, PCPlus4D, InstrD;
+    wire [31:0] ReadData1D_raw, ReadData2D_raw, ReadData1D, ReadData2D, SignImmD;
+    wire [1:0]  RegDstD, JumpD, MemSizeD, ExtOpD, HILOSrcD;
+    wire [2:0]  MemToRegD;
+    wire [3:0]  ALUControlD;
+    wire        ALUSrcD, RegWriteD, MemWriteD, BranchD, BneD;
+    wire        is_signedD, MemUnsignedD, hi_writeD, lo_writeD;
+    wire        cp0_writeD, is_syscallD, is_breakD, is_undefinedD;
+    wire [31:0] rs_for_branch, branch_write_target, jump_write_target;
+    wire        branch_zero, branch_taken_D, branch_write_enable, jump_write_enable, jr_sel;
+    wire        uses_rsD, uses_rtD, is_mfc0_W;
+
+    // EX Stage Wires
+    wire        RegWriteE, MemWriteE, BranchE, ALUSrcE, is_signedE, MemUnsignedE;
+    wire        hi_writeE, lo_writeE, cp0_writeE;
+    wire        RegWriteE_eff, MemWriteE_eff, hi_writeE_eff, lo_writeE_eff, cp0_writeE_eff;
+    wire [1:0]  RegDstE, JumpE, MemSizeE, HILOSrcE;
+    wire [2:0]  MemToRegE;
+    wire [3:0]  ALUControlE;
+    wire [31:0] ReadData1E, ReadData2E, SignImmE, PCPlus4E, PCE, InstrE;
+    wire [4:0]  RsE, RtE, RdE, shamtE, WriteRegE;
+    wire [31:0] SrcAE_forwarded, WriteDataE_forwarded, SrcBE_final;
+    wire [63:0] ALUResult64E;
+    wire        zeroE, overflowE, divide_by_zeroE, alt_cause_E;
+    wire [31:0] hi_in_E, lo_in_E, HI, LO, cp0_read_dataE, Cause_out, EPC_out;
+    wire [31:0] ALUOutFinalE;
+
+    // MEM Stage Wires
+    wire        RegWriteM, MemWriteM, MemUnsignedM;
+    wire [2:0]  MemToRegM;
+    wire [1:0]  MemSizeM;
+    wire [31:0] ALUOutM, WriteDataM, PCPlus4M, PCM;
+    wire [4:0]  WriteRegM;
+
+    // WB Stage Wires
+    wire        RegWriteW;
+    wire [2:0]  MemToRegW;
+    wire [31:0] ALUOutW, ReadDataW_unused, PCPlus4W, PCW, ResultW;
+    wire [4:0]  WriteRegW;
+
+    // Hazard, Branch Predictor & Exception Wires
     wire [1:0]  ForwardAE, ForwardBE;
     wire        ForwardAD, ForwardBD;
     wire        StallF, StallD, FlushE, FlushD;
     wire        branch_pred_sel, mispred_sel;
     wire [31:0] branch_pred_target, mispred_correct_target;
-    wire [31:0] branch_write_target, jump_write_target;
-    wire        branch_taken_D;
-    wire        jr_sel;
-    wire [31:0] rs_for_branch;
+    wire        hw_int_pending, if_id_flush, id_ex_flush;
+    wire        exception_active;
+    wire [31:0] exception_cause, exception_epc;
 
     // =========================================================================
     // Stage 1: Instruction Fetch (IF)
     // =========================================================================
-    wire [31:0] PCF;
-    wire [31:0] PCPlus4F;
-
-    // =========================================================================
-    // Exception & Interrupt Logic Wires
-    // =========================================================================
-    wire exception_active;
-    wire [31:0] exception_cause;
-    wire [31:0] exception_epc;
-
-    // Hardware Interrupt Synchronizer & Pipeline Drain Logic
-    reg hw_int_sync_0, hw_int_sync_1;
-    reg hw_int_pending;
-    reg [2:0] hw_int_drain_timer;
-    reg [31:0] hw_int_return_pc;
-    reg hw_int_trigger;
-
-    always @(posedge clock or negedge reset) begin
-        if (!reset) begin
-            hw_int_sync_0      <= 1'b0;
-            hw_int_sync_1      <= 1'b0;
-            hw_int_pending     <= 1'b0;
-            hw_int_drain_timer <= 3'd0;
-            hw_int_return_pc   <= 32'b0;
-            hw_int_trigger     <= 1'b0;
-        end else begin
-            hw_int_sync_0 <= hardware_interrupt;
-            hw_int_sync_1 <= hw_int_sync_0;
-
-            if (hw_int_sync_0 && !hw_int_sync_1 && !hw_int_pending && !hw_int_trigger) begin
-                hw_int_pending     <= 1'b1;
-                hw_int_drain_timer <= 3'd4;
-                hw_int_return_pc   <= PCF;
-            end else if (hw_int_pending) begin
-                if (hw_int_drain_timer > 3'd1) begin
-                    hw_int_drain_timer <= hw_int_drain_timer - 3'd1;
-                end else begin
-                    hw_int_pending <= 1'b0;
-                    hw_int_trigger <= 1'b1;
-                end
-            end else begin
-                hw_int_trigger <= 1'b0;
-            end
-        end
-    end
-
-    // Mux 1: Select between PC+4 and predicted branch target (Slide 5)
-    wire [31:0] Mux1Out = branch_pred_sel ? branch_pred_target : PCPlus4F;
-
-    // Mux 2: Select between Mux 1 output and misprediction recovery target (Slide 5)
-    wire [31:0] Mux2Out = mispred_sel ? mispred_correct_target : Mux1Out;
-
-    // Next PC multiplexer (handles JR if active)
-    wire [31:0] PCNext = jr_sel ? rs_for_branch : Mux2Out;
-
-    // Stall logic freezes PC register
-    wire [31:0] PCInput = exception_active ? 32'h0000_8180 :
-                          (StallF || hw_int_pending) ? PCF : PCNext;
+    IF_NextPC_Unit next_pc_unit (
+        .reset(reset),
+        .PCF(PCF),
+        .PCPlus4F(PCPlus4F),
+        .branch_pred_sel(branch_pred_sel),
+        .branch_pred_target(branch_pred_target),
+        .mispred_sel(mispred_sel),
+        .mispred_correct_target(mispred_correct_target),
+        .jr_sel(jr_sel),
+        .rs_for_branch(rs_for_branch),
+        .exception_active(exception_active),
+        .StallF(StallF),
+        .hw_int_pending(hw_int_pending),
+        .PCInput(PCInput),
+        .IBus_HADDR(IBus_HADDR),
+        .IBus_HTRANS(IBus_HTRANS),
+        .IBus_HSIZE(IBus_HSIZE),
+        .IBus_HWRITE(IBus_HWRITE)
+    );
 
     ProgramCounter pc (
         .ProgramCounterOut(PCF),
@@ -113,25 +129,14 @@ module Pipelined_MIPS_Microprocessor #(
         .in2(32'd4)
     );
 
-    wire [31:0] InstrF;
-    InstructionMemory #(
-        .START_ADDR(IM_START_ADDR),
-        .END_ADDR(IM_END_ADDR)
-    ) ROM (
-        .instruction(InstrF),
-        .Address(PCF)
-    );
-
     // -------------------------------------------------------------------------
     // IF / ID Pipeline Register
     // -------------------------------------------------------------------------
-    wire [31:0] PCD, PCPlus4D, InstrD;
-
     IF_ID_reg if_id_inst (
         .clock(clock),
         .reset(reset),
         .en(!StallD),
-        .flush(FlushD || exception_active || hw_int_pending),
+        .flush(if_id_flush),
         .PCF(PCF),
         .PCPlus4F(PCPlus4F),
         .InstrF(InstrF),
@@ -143,22 +148,14 @@ module Pipelined_MIPS_Microprocessor #(
     // =========================================================================
     // Stage 2: Instruction Decode (ID)
     // =========================================================================
-    wire [1:0] RegDstD, JumpD, MemSizeD, ExtOpD, HILOSrcD;
-    wire [2:0] MemToRegD;
-    wire [3:0] ALUControlD;
-    wire       ALUSrcD, RegWriteD, MemWriteD, BranchD, BneD;
-    wire       is_signedD, MemUnsignedD, hi_writeD, lo_writeD;
-
-    wire       cp0_writeD, is_syscallD, is_breakD, is_undefinedD;
-
     ControlUnit controlunit (
-        .RegDst(RegDstD),       
-        .ALUSrc(ALUSrcD),       
-        .MemToReg(MemToRegD),   
-        .RegWrite(RegWriteD),        
-        .MemWrite(MemWriteD),   
-        .Branch(BranchD),        
-        .Jump(JumpD),         
+        .RegDst(RegDstD),
+        .ALUSrc(ALUSrcD),
+        .MemToReg(MemToRegD),
+        .RegWrite(RegWriteD),
+        .MemWrite(MemWriteD),
+        .Branch(BranchD),
+        .Jump(JumpD),
         .ALUControl(ALUControlD),
         .is_signed(is_signedD),
         .MemSize(MemSizeD),
@@ -172,102 +169,71 @@ module Pipelined_MIPS_Microprocessor #(
         .is_syscall(is_syscallD),
         .is_break(is_breakD),
         .is_undefined(is_undefinedD),
-        .opcode(InstrD[31:26]),      
+        .opcode(InstrD[31:26]),
         .funct(InstrD[5:0]),
         .rs(InstrD[25:21])
     );
 
-    wire [31:0] ReadData1D_raw, ReadData2D_raw;
-    wire [31:0] ResultW;
-    wire [4:0]  WriteRegW;
-    wire        RegWriteW;
-    wire [2:0]  MemToRegW;
-
     RegisterFile registers (
         .ReadData1(ReadData1D_raw),
-        .ReadData2(ReadData2D_raw),  
+        .ReadData2(ReadData2D_raw),
         .Clock(clock),
         .reset(reset),
-        .RegWrite(RegWriteW),          
-        .Address1Read(InstrD[25:21]), 
-        .Address2Read(InstrD[20:16]), 
+        .RegWrite(RegWriteW),
+        .Address1Read(InstrD[25:21]),
+        .Address2Read(InstrD[20:16]),
         .Address3Write(WriteRegW),
         .WriteData(ResultW),
-        .is_mfc0(MemToRegW == 3'b101)
+        .is_mfc0(is_mfc0_W)
     );
 
-    // Register File Internal Forwarding (WB stage bypass to ID stage)
-    wire is_mfc0_epc_W = (MemToRegW == 3'b101) && (WriteRegW == 5'd14);
-    wire is_forward_mfc0_1 = RegWriteW && is_mfc0_epc_W && (InstrD[25:21] == 5'd30 || InstrD[25:21] == 5'd26);
-    wire is_forward_mfc0_2 = RegWriteW && is_mfc0_epc_W && (InstrD[20:16] == 5'd30 || InstrD[20:16] == 5'd26);
-    wire [31:0] ReadData1D = (RegWriteW && (WriteRegW != 5'b0) && (WriteRegW == InstrD[25:21])) ? ResultW : (is_forward_mfc0_1 ? ResultW : ReadData1D_raw);
-    wire [31:0] ReadData2D = (RegWriteW && (WriteRegW != 5'b0) && (WriteRegW == InstrD[20:16])) ? ResultW : (is_forward_mfc0_2 ? ResultW : ReadData2D_raw);
-
-    // ID Forwarding for Branch Comparison (forwarding from MEM stage)
-    wire [31:0] ALUOutM;
-    wire [4:0]  WriteRegM;
-    wire [2:0]  MemToRegM;
-    wire is_mfc0_epc_M = (MemToRegM == 3'b101) && (WriteRegM == 5'd14);
-    wire forward_mfc0_jr = is_mfc0_epc_M && (InstrD[25:21] == 5'd30 || InstrD[25:21] == 5'd26 || InstrD[25:21] == 5'd14);
-    assign rs_for_branch = (ForwardAD || forward_mfc0_jr) ? ALUOutM : ReadData1D;
-    wire [31:0] rt_for_branch = ForwardBD ? ALUOutM : ReadData2D;
-
-    // Early Branch Comparison Unit in ID Stage (Slide 5)
-    Branch_Unit branch_comparison_inst (
-        .opcode(InstrD[31:26]),
-        .rt(InstrD[20:16]),
-        .rs_value(rs_for_branch),
-        .zero(rs_for_branch == rt_for_branch),
-        .Branch(BranchD),
-        .branch_taken(branch_taken_D)
-    );
-
-    wire [31:0] SignImmD;
     Sign_Extand sign_extand (
         .out(SignImmD),
         .in(InstrD[15:0]),
         .ExtOp(ExtOpD)
     );
 
-    // Branch and Jump Target Calculations in ID Stage (Slide 5)
-    assign branch_write_target = PCPlus4D + (SignImmD << 2);
-    assign jump_write_target   = {PCPlus4D[31:28], InstrD[25:0], 2'b00};
-
-    // JR signal
-    assign jr_sel = (JumpD == 2'b10) && !StallD;
-
-    // Instruction source decoder for hazard detection
-    wire [5:0] opD    = InstrD[31:26];
-    wire [5:0] functD = InstrD[5:0];
-
-    wire uses_rsD = !(
-        (opD == 6'b000010) || // j
-        (opD == 6'b000011) || // jal
-        (opD == 6'b001111) || // lui
-        (opD == 6'b000000 && (functD == 6'b000000 || functD == 6'b000010 || functD == 6'b000011)) || // sll, srl, sra
-        (opD == 6'b000000 && (functD == 6'b010000 || functD == 6'b010010)) // mfhi, mflo
+    ID_Bypass_Branch_Unit id_bypass_branch (
+        .InstrD(InstrD),
+        .PCPlus4D(PCPlus4D),
+        .SignImmD(SignImmD),
+        .ReadData1D_raw(ReadData1D_raw),
+        .ReadData2D_raw(ReadData2D_raw),
+        .RegWriteW(RegWriteW),
+        .WriteRegW(WriteRegW),
+        .MemToRegW(MemToRegW),
+        .ResultW(ResultW),
+        .ALUOutM(ALUOutM),
+        .WriteRegM(WriteRegM),
+        .MemToRegM(MemToRegM),
+        .ForwardAD(ForwardAD),
+        .ForwardBD(ForwardBD),
+        .BranchD(BranchD),
+        .JumpD(JumpD),
+        .StallD(StallD),
+        .ReadData1D(ReadData1D),
+        .ReadData2D(ReadData2D),
+        .rs_for_branch(rs_for_branch),
+        .branch_zero(branch_zero),
+        .branch_write_target(branch_write_target),
+        .jump_write_target(jump_write_target),
+        .branch_write_enable(branch_write_enable),
+        .jump_write_enable(jump_write_enable),
+        .jr_sel(jr_sel),
+        .is_mfc0_W(is_mfc0_W),
+        .uses_rsD(uses_rsD),
+        .uses_rtD(uses_rtD)
     );
 
-    wire uses_rtD = (
-        (opD == 6'b000000 && !(
-            functD == 6'b001000 || // jr
-            functD == 6'b001001 || // jalr
-            functD == 6'b010000 || // mfhi
-            functD == 6'b010001 || // mthi
-            functD == 6'b010010 || // mflo
-            functD == 6'b010011    // mtlo
-        )) ||
-        (opD == 6'b011100) || // mul
-        (opD == 6'b101011) || // sw
-        (opD == 6'b101000) || // sb
-        (opD == 6'b101001) || // sh
-        (opD == 6'b000100) || // beq
-        (opD == 6'b000101)    // bne
+    Branch_Unit branch_comparison_inst (
+        .opcode(InstrD[31:26]),
+        .rt(InstrD[20:16]),
+        .rs_value(rs_for_branch),
+        .zero(branch_zero),
+        .Branch(BranchD),
+        .branch_taken(branch_taken_D)
     );
 
-    // =========================================================================
-    // 2-Bit Dynamic Branch Predictor Instance (Slide 5 & Slide 8)
-    // =========================================================================
     Branch_Predictor #(
         .TABLE_ENTRIES(1024)
     ) bp_inst (
@@ -278,36 +244,22 @@ module Pipelined_MIPS_Microprocessor #(
         .branch_pred_target(branch_pred_target),
         .branch_pred_sel(branch_pred_sel),
         .write_address(PCPlus4D),
-        .branch_write_enable(BranchD && !StallD),
+        .branch_write_enable(branch_write_enable),
         .branch_taken(branch_taken_D),
         .branch_write_target(branch_write_target),
-        .jump_write_enable((JumpD == 2'b01) && !StallD),
+        .jump_write_enable(jump_write_enable),
         .jump_write_target(jump_write_target),
         .mispred_correct_target(mispred_correct_target),
         .mispred_sel(mispred_sel)
     );
 
-    // ID Stage Exception Detection
-    wire id_exception = (is_syscallD || is_breakD || is_undefinedD) && (InstrD != 32'b0) && !StallD && !FlushD && !mispred_sel;
-    wire [31:0] id_cause = is_syscallD ? 32'h0000_0020 :
-                           is_breakD   ? 32'h0000_0024 :
-                                         32'h0000_0028; // is_undefinedD
-    wire [31:0] id_epc = PCPlus4D;
-
     // -------------------------------------------------------------------------
     // ID / EX Pipeline Register
     // -------------------------------------------------------------------------
-    wire        RegWriteE, MemWriteE, BranchE, ALUSrcE, is_signedE, MemUnsignedE, hi_writeE, lo_writeE, cp0_writeE;
-    wire [1:0]  RegDstE, JumpE, MemSizeE, HILOSrcE;
-    wire [2:0]  MemToRegE;
-    wire [3:0]  ALUControlE;
-    wire [31:0] ReadData1E, ReadData2E, SignImmE, PCPlus4E, PCE, InstrE;
-    wire [4:0]  RsE, RtE, RdE, shamtE;
-
     ID_EX_reg id_ex_inst (
         .clock(clock),
         .reset(reset),
-        .flush(FlushE || exception_active),
+        .flush(id_ex_flush),
 
         .RegWriteD(RegWriteD),
         .MemToRegD(MemToRegD),
@@ -367,32 +319,28 @@ module Pipelined_MIPS_Microprocessor #(
     // =========================================================================
     // Stage 3: Execute (EX)
     // =========================================================================
-    // Forwarding Mux for SrcA
-    reg [31:0] SrcAE_forwarded;
-    always @(*) begin
-        case (ForwardAE)
-            2'b10:   SrcAE_forwarded = ALUOutM;
-            2'b01:   SrcAE_forwarded = ResultW;
-            default: SrcAE_forwarded = ReadData1E;
-        endcase
-    end
+    mux_3x1 #(.N(32)) forward_a_mux (
+        .MuxOut(SrcAE_forwarded),
+        .MuxIn1(ReadData1E),
+        .MuxIn2(ResultW),
+        .MuxIn3(ALUOutM),
+        .sel(ForwardAE)
+    );
 
-    // Forwarding Mux for SrcB / Store WriteData
-    reg [31:0] WriteDataE_forwarded;
-    always @(*) begin
-        case (ForwardBE)
-            2'b10:   WriteDataE_forwarded = ALUOutM;
-            2'b01:   WriteDataE_forwarded = ResultW;
-            default: WriteDataE_forwarded = ReadData2E;
-        endcase
-    end
+    mux_3x1 #(.N(32)) forward_b_mux (
+        .MuxOut(WriteDataE_forwarded),
+        .MuxIn1(ReadData2E),
+        .MuxIn2(ResultW),
+        .MuxIn3(ALUOutM),
+        .sel(ForwardBE)
+    );
 
-    // ALUSrc Mux
-    wire [31:0] SrcBE_final = ALUSrcE ? SignImmE : WriteDataE_forwarded;
-
-    // ALU 32-bit Execution
-    wire [63:0] ALUResult64E;
-    wire zeroE, overflowE, divide_by_zeroE;
+    mux_2x1 #(.N(32)) alu_src_b_mux (
+        .MuxOut(SrcBE_final),
+        .MuxIn1(WriteDataE_forwarded),
+        .MuxIn2(SignImmE),
+        .sel(ALUSrcE)
+    );
 
     ALU_32_bits ALU (
         .ALUResult(ALUResult64E),
@@ -406,49 +354,6 @@ module Pipelined_MIPS_Microprocessor #(
         .shamt(shamtE)
     );
 
-    // EX Stage Exception Detection
-    wire is_overflow_instruction = (InstrE[31:26] == 6'b001000) || // addi
-                                  (InstrE[31:26] == 6'b000000 && (InstrE[5:0] == 6'b100000 || InstrE[5:0] == 6'b100010)); // add, sub
-    wire overflow_exception = overflowE && is_overflow_instruction;
-
-    wire is_div_instruction = (InstrE[31:26] == 6'b000000) && (InstrE[5:0] == 6'b011010 || InstrE[5:0] == 6'b011011); // div, divu
-    wire divide_by_zero_exception = divide_by_zeroE && is_div_instruction;
-
-    wire ex_exception = (divide_by_zero_exception || overflow_exception) && (InstrE != 32'b0);
-    wire [31:0] ex_cause = divide_by_zero_exception ? 32'h0000_0024 : 32'h0000_0030;
-    wire [31:0] ex_epc = PCPlus4E;
-
-    // Combined Exception Arbitration
-    assign exception_active = ex_exception || id_exception || hw_int_trigger;
-    assign exception_cause  = ex_exception ? ex_cause :
-                              id_exception ? id_cause :
-                                             32'h0000_0000;
-    assign exception_epc    = ex_exception ? ex_epc :
-                              id_exception ? id_epc :
-                                             hw_int_return_pc;
-
-    // Suppress side effects of faulting instruction
-    wire RegWriteE_eff  = RegWriteE  && !ex_exception;
-    wire MemWriteE_eff  = MemWriteE  && !ex_exception;
-    wire hi_writeE_eff  = hi_writeE  && !ex_exception;
-    wire lo_writeE_eff  = lo_writeE  && !ex_exception;
-    wire cp0_writeE_eff = cp0_writeE && !ex_exception;
-
-    // HI / LO Register handling
-    wire [31:0] mul_product_hi = ALUResult64E[63:32];
-    wire [31:0] mul_product_lo = ALUResult64E[31:0];
-    wire [31:0] div_remainder  = ALUResult64E[63:32];
-    wire [31:0] div_quotient   = ALUResult64E[31:0];
-
-    wire [31:0] hi_in_E = (HILOSrcE == 2'b00) ? mul_product_hi :
-                          (HILOSrcE == 2'b01) ? div_remainder :
-                          SrcAE_forwarded; // for mthi
-
-    wire [31:0] lo_in_E = (HILOSrcE == 2'b00) ? mul_product_lo :
-                          (HILOSrcE == 2'b01) ? div_quotient :
-                          SrcAE_forwarded; // for mtlo
-
-    wire [31:0] HI, LO;
     HILO_Regs hilo_regs_inst (
         .HI(HI),
         .LO(LO),
@@ -460,15 +365,11 @@ module Pipelined_MIPS_Microprocessor #(
         .reset(reset)
     );
 
-    // Coprocessor 0 Instance
-    wire [31:0] cp0_read_dataE;
-    wire [31:0] Cause_out, EPC_out;
-
     Coprocessor0 cp0_inst (
         .clock(clock),
         .reset(reset),
         .reg_addr(RdE),
-        .alt_cause(InstrE[15:8] == 8'h0D),
+        .alt_cause(alt_cause_E),
         .cp0_write_en(cp0_writeE_eff),
         .cp0_write_data(WriteDataE_forwarded),
         .cp0_read_data(cp0_read_dataE),
@@ -479,30 +380,29 @@ module Pipelined_MIPS_Microprocessor #(
         .EPC_out(EPC_out)
     );
 
-    // Merge ALU result, HI, LO, and PCPlus4 for unified datapath
-    reg [31:0] ALUOutFinalE;
-    always @(*) begin
-        case (MemToRegE)
-            3'b010:  ALUOutFinalE = PCPlus4E;          // jal, jalr
-            3'b011:  ALUOutFinalE = HI;                // mfhi
-            3'b100:  ALUOutFinalE = LO;                // mflo
-            3'b101:  ALUOutFinalE = cp0_read_dataE;    // mfc0
-            default: ALUOutFinalE = ALUResult64E[31:0]; // Standard ALU / mul / shift
-        endcase
-    end
-
-    // Destination Register Selection
-    wire [4:0] WriteRegE = (RegDstE == 2'b10) ? 5'd31 :
-                           (RegDstE == 2'b01) ? RdE :
-                           RtE;
+    EX_Result_Unit ex_result_unit (
+        .InstrE(InstrE),
+        .ALUResult64E(ALUResult64E),
+        .SrcAE_forwarded(SrcAE_forwarded),
+        .PCPlus4E(PCPlus4E),
+        .HI(HI),
+        .LO(LO),
+        .cp0_read_dataE(cp0_read_dataE),
+        .HILOSrcE(HILOSrcE),
+        .MemToRegE(MemToRegE),
+        .RegDstE(RegDstE),
+        .RtE(RtE),
+        .RdE(RdE),
+        .hi_in_E(hi_in_E),
+        .lo_in_E(lo_in_E),
+        .alt_cause_E(alt_cause_E),
+        .ALUOutFinalE(ALUOutFinalE),
+        .WriteRegE(WriteRegE)
+    );
 
     // -------------------------------------------------------------------------
     // EX / MEM Pipeline Register
     // -------------------------------------------------------------------------
-    wire        RegWriteM, MemWriteM, MemUnsignedM;
-    wire [1:0]  MemSizeM;
-    wire [31:0] WriteDataM, PCPlus4M, PCM;
-
     EX_MEM_reg ex_mem_inst (
         .clock(clock),
         .reset(reset),
@@ -533,9 +433,8 @@ module Pipelined_MIPS_Microprocessor #(
     );
 
     // =========================================================================
-    // Stage 4: Memory Access (MEM)
+    // Stage 4: Memory Access (MEM) -> System Bus Interface
     // =========================================================================
-    // External Memory Interface Signals (sent to AHB Decoder)
     assign MemAddrM         = ALUOutM;
     assign MemWriteDataM    = WriteDataM;
     assign MemWriteM_out    = MemWriteM;
@@ -546,8 +445,6 @@ module Pipelined_MIPS_Microprocessor #(
     // -------------------------------------------------------------------------
     // MEM / WB Pipeline Register
     // -------------------------------------------------------------------------
-    wire [31:0] ALUOutW, ReadDataW, PCPlus4W, PCW;
-
     MEM_WB_reg mem_wb_inst (
         .clock(clock),
         .reset(reset),
@@ -565,7 +462,7 @@ module Pipelined_MIPS_Microprocessor #(
         .MemToRegW(MemToRegW),
 
         .ALUOutW(ALUOutW),
-        .ReadDataW(ReadDataW),
+        .ReadDataW(ReadDataW_unused),
         .WriteRegW(WriteRegW),
         .PCPlus4W(PCPlus4W),
         .PCW(PCW)
@@ -574,10 +471,15 @@ module Pipelined_MIPS_Microprocessor #(
     // =========================================================================
     // Stage 5: Writeback (WB)
     // =========================================================================
-    assign ResultW = (MemToRegW == 3'b001) ? MemReadDataW : ALUOutW;
+    mux_2x1 #(.N(32)) wb_result_mux (
+        .MuxOut(ResultW),
+        .MuxIn1(ALUOutW),
+        .MuxIn2(MemReadDataW),
+        .sel(MemToRegW == 3'b001)
+    );
 
     // =========================================================================
-    // Hazard Detection & Forwarding Unit
+    // Control Subsystems: Hazard Unit & Exception/Interrupt Unit
     // =========================================================================
     Hazard_Unit hazard_unit_inst (
         .RsE(RsE),
@@ -606,6 +508,42 @@ module Pipelined_MIPS_Microprocessor #(
         .StallD(StallD),
         .FlushE(FlushE),
         .FlushD(FlushD)
+    );
+
+    Exception_Interrupt_Unit excep_int_unit (
+        .clock(clock),
+        .reset(reset),
+        .hardware_interrupt(hardware_interrupt),
+        .PCF(PCF),
+        .InstrD(InstrD),
+        .PCPlus4D(PCPlus4D),
+        .StallD(StallD),
+        .FlushD(FlushD),
+        .mispred_sel(mispred_sel),
+        .is_syscallD(is_syscallD),
+        .is_breakD(is_breakD),
+        .is_undefinedD(is_undefinedD),
+        .InstrE(InstrE),
+        .PCPlus4E(PCPlus4E),
+        .overflowE(overflowE),
+        .divide_by_zeroE(divide_by_zeroE),
+        .FlushE(FlushE),
+        .RegWriteE(RegWriteE),
+        .MemWriteE(MemWriteE),
+        .hi_writeE(hi_writeE),
+        .lo_writeE(lo_writeE),
+        .cp0_writeE(cp0_writeE),
+        .hw_int_pending(hw_int_pending),
+        .if_id_flush(if_id_flush),
+        .id_ex_flush(id_ex_flush),
+        .exception_active(exception_active),
+        .exception_cause(exception_cause),
+        .exception_epc(exception_epc),
+        .RegWriteE_eff(RegWriteE_eff),
+        .MemWriteE_eff(MemWriteE_eff),
+        .hi_writeE_eff(hi_writeE_eff),
+        .lo_writeE_eff(lo_writeE_eff),
+        .cp0_writeE_eff(cp0_writeE_eff)
     );
 
 endmodule

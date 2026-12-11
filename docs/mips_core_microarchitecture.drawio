@@ -1,0 +1,422 @@
+<?xml version="1.0" ?>
+<mxfile host="app.diagrams.net" type="device">
+  <diagram id="diag1" name="MIPS Core Microarchitecture">
+    <mxGraphModel dx="1422" dy="794" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2700" pageHeight="1500" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="2" value="5-Stage Pipelined MIPS32 Microarchitecture (Modular Core + Harvard Dual-Bus)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f1f5f9;strokeColor=#64748b;strokeWidth=1.5;fontSize=16;fontStyle=1;align=center;verticalAlign=middle;opacity=100;" vertex="1" parent="1">
+          <mxGeometry x="20" y="10" width="2660" height="45" as="geometry"/>
+        </mxCell>
+        <mxCell id="3" value="&lt;b&gt;Stage 1: IF&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#eff6ff;strokeColor=#93c5fd;strokeWidth=1.5;fontSize=11;fontStyle=1;align=center;verticalAlign=top;opacity=50;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="20" y="270" width="400" height="960" as="geometry"/>
+        </mxCell>
+        <mxCell id="4" value="&lt;b&gt;Stage 2: ID&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f0fdf4;strokeColor=#86efac;strokeWidth=1.5;fontSize=11;fontStyle=1;align=center;verticalAlign=top;opacity=50;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="600" y="270" width="480" height="960" as="geometry"/>
+        </mxCell>
+        <mxCell id="5" value="&lt;b&gt;Stage 3: EX&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fffbeb;strokeColor=#fcd34d;strokeWidth=1.5;fontSize=11;fontStyle=1;align=center;verticalAlign=top;opacity=50;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="1260" y="270" width="580" height="960" as="geometry"/>
+        </mxCell>
+        <mxCell id="6" value="&lt;b&gt;Stage 4: MEM&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#faf5ff;strokeColor=#d8b4fe;strokeWidth=1.5;fontSize=11;fontStyle=1;align=center;verticalAlign=top;opacity=50;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="2020" y="270" width="280" height="960" as="geometry"/>
+        </mxCell>
+        <mxCell id="7" value="&lt;b&gt;Stage 5: WB&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fdf2f8;strokeColor=#f9a8d4;strokeWidth=1.5;fontSize=11;fontStyle=1;align=center;verticalAlign=top;opacity=50;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="2460" y="270" width="220" height="960" as="geometry"/>
+        </mxCell>
+        <mxCell id="8" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fef2f2;strokeColor=#b91c1c;strokeWidth=1.5;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;opacity=100;" vertex="1" parent="1">
+          <mxGeometry x="40" y="70" width="1220" height="175" as="geometry"/>
+        </mxCell>
+        <mxCell id="9" value="&lt;b&gt;Exception_Interrupt_Unit (excep_int_unit)&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#b91c1c;strokeColor=#b91c1c;strokeWidth=1.5;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;opacity=100;" vertex="1" parent="8">
+          <mxGeometry x="0" y="0" width="1220" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="10" value="&amp;gt; clock, reset, hardware_interrupt, PCF&lt;br&gt;&amp;gt; InstrD, PCPlus4D, StallD, FlushD, mispred_sel&lt;br&gt;&amp;gt; is_syscallD, is_breakD, is_undefinedD&lt;br&gt;&amp;gt; InstrE, PCPlus4E, overflowE, divide_by_zeroE, FlushE&lt;br&gt;&amp;gt; RegWriteE, MemWriteE, hi_writeE, lo_writeE, cp0_writeE" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1.5;fontSize=9;fontStyle=0;align=left;verticalAlign=top;opacity=100;" vertex="1" parent="8">
+          <mxGeometry x="4" y="28" width="606" height="145" as="geometry"/>
+        </mxCell>
+        <mxCell id="11" value="hw_int_pending &amp;gt;&lt;br&gt;if_id_flush, id_ex_flush &amp;gt;&lt;br&gt;exception_active, exception_cause, exception_epc &amp;gt;&lt;br&gt;RegWriteE_eff, MemWriteE_eff, hi/lo/cp0_writeE_eff &amp;gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1.5;fontSize=9;fontStyle=0;align=right;verticalAlign=top;opacity=100;" vertex="1" parent="8">
+          <mxGeometry x="610" y="28" width="606" height="145" as="geometry"/>
+        </mxCell>
+        <mxCell id="12" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff7ed;strokeColor=#c2410c;strokeWidth=1.5;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;opacity=100;" vertex="1" parent="1">
+          <mxGeometry x="1320" y="70" width="1340" height="175" as="geometry"/>
+        </mxCell>
+        <mxCell id="13" value="&lt;b&gt;Hazard_Unit (hazard_unit_inst)&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#c2410c;strokeColor=#c2410c;strokeWidth=1.5;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;opacity=100;" vertex="1" parent="12">
+          <mxGeometry x="0" y="0" width="1340" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="14" value="&amp;gt; RsE, RtE, WriteRegE, RegWriteE, MemToRegE&lt;br&gt;&amp;gt; WriteRegM, RegWriteM, MemToRegM, WriteRegW, RegWriteW&lt;br&gt;&amp;gt; RsD, RtD, BranchD, JumpD, uses_rsD, uses_rtD&lt;br&gt;&amp;gt; mispred_sel, jr_sel" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1.5;fontSize=9;fontStyle=0;align=left;verticalAlign=top;opacity=100;" vertex="1" parent="12">
+          <mxGeometry x="4" y="28" width="666" height="145" as="geometry"/>
+        </mxCell>
+        <mxCell id="15" value="ForwardAE[1:0], ForwardBE[1:0] &amp;gt;&lt;br&gt;ForwardAD, ForwardBD &amp;gt;&lt;br&gt;StallF, StallD &amp;gt;&lt;br&gt;FlushE, FlushD &amp;gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1.5;fontSize=9;fontStyle=0;align=right;verticalAlign=top;opacity=100;" vertex="1" parent="12">
+          <mxGeometry x="670" y="28" width="666" height="145" as="geometry"/>
+        </mxCell>
+        <mxCell id="16" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#eff6ff;strokeColor=#1d4ed8;strokeWidth=1.5;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;opacity=100;" vertex="1" parent="1">
+          <mxGeometry x="40" y="320" width="350" height="290" as="geometry"/>
+        </mxCell>
+        <mxCell id="17" value="&lt;b&gt;IF_NextPC_Unit (next_pc_unit)&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#1d4ed8;strokeColor=#1d4ed8;strokeWidth=1.5;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;opacity=100;" vertex="1" parent="16">
+          <mxGeometry x="0" y="0" width="350" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="18" value="&amp;gt; reset, PCF, PCPlus4F&lt;br&gt;&amp;gt; branch_pred_sel/target&lt;br&gt;&amp;gt; mispred_sel/target&lt;br&gt;&amp;gt; jr_sel, rs_for_branch&lt;br&gt;&amp;gt; exception_active, StallF, hw_int_pending" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1.5;fontSize=9;fontStyle=0;align=left;verticalAlign=top;opacity=100;" vertex="1" parent="16">
+          <mxGeometry x="4" y="28" width="171" height="260" as="geometry"/>
+        </mxCell>
+        <mxCell id="19" value="PCInput[31:0] &amp;gt;&lt;br&gt;IBus_HADDR[31:0] &amp;gt;&lt;br&gt;IBus_HTRANS[1:0] &amp;gt;&lt;br&gt;IBus_HSIZE[2:0] &amp;gt;&lt;br&gt;IBus_HWRITE &amp;gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1.5;fontSize=9;fontStyle=0;align=right;verticalAlign=top;opacity=100;" vertex="1" parent="16">
+          <mxGeometry x="175" y="28" width="171" height="260" as="geometry"/>
+        </mxCell>
+        <mxCell id="20" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#1e40af;strokeWidth=1.5;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;opacity=100;" vertex="1" parent="1">
+          <mxGeometry x="50" y="640" width="320" height="150" as="geometry"/>
+        </mxCell>
+        <mxCell id="21" value="&lt;b&gt;ProgramCounter (pc)&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#1e40af;strokeColor=#1e40af;strokeWidth=1.5;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;opacity=100;" vertex="1" parent="20">
+          <mxGeometry x="0" y="0" width="320" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="22" value="&amp;gt; clock, reset&lt;br&gt;&amp;gt; ProgramCounterIn (PCInput)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1.5;fontSize=9;fontStyle=0;align=left;verticalAlign=top;opacity=100;" vertex="1" parent="20">
+          <mxGeometry x="4" y="28" width="156" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="23" value="ProgramCounterOut (PCF) &amp;gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1.5;fontSize=9;fontStyle=0;align=right;verticalAlign=top;opacity=100;" vertex="1" parent="20">
+          <mxGeometry x="160" y="28" width="156" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="24" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#eff6ff;strokeColor=#1d4ed8;strokeWidth=1.5;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;opacity=100;" vertex="1" parent="1">
+          <mxGeometry x="50" y="820" width="320" height="130" as="geometry"/>
+        </mxCell>
+        <mxCell id="25" value="&lt;b&gt;Adder_32_bits (add4_inst)&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#1d4ed8;strokeColor=#1d4ed8;strokeWidth=1.5;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;opacity=100;" vertex="1" parent="24">
+          <mxGeometry x="0" y="0" width="320" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="26" value="&amp;gt; in1 (PCF)&lt;br&gt;&amp;gt; in2 (32'd4)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1.5;fontSize=9;fontStyle=0;align=left;verticalAlign=top;opacity=100;" vertex="1" parent="24">
+          <mxGeometry x="4" y="28" width="156" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="27" value="out (PCPlus4F) &amp;gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1.5;fontSize=9;fontStyle=0;align=right;verticalAlign=top;opacity=100;" vertex="1" parent="24">
+          <mxGeometry x="160" y="28" width="156" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="28" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e2e8f0;strokeColor=#334155;strokeWidth=1.5;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;opacity=100;" vertex="1" parent="1">
+          <mxGeometry x="435" y="360" width="145" height="560" as="geometry"/>
+        </mxCell>
+        <mxCell id="29" value="&lt;b&gt;IF_ID_reg&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#334155;strokeColor=#334155;strokeWidth=1.5;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;opacity=100;" vertex="1" parent="28">
+          <mxGeometry x="0" y="0" width="145" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="30" value="&amp;gt; clock, reset&lt;br&gt;&amp;gt; en (!StallD)&lt;br&gt;&amp;gt; flush (if_id_flush)&lt;br&gt;&amp;gt; PCF, PCPlus4F&lt;br&gt;&amp;gt; InstrF" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1.5;fontSize=9;fontStyle=0;align=left;verticalAlign=top;opacity=100;" vertex="1" parent="28">
+          <mxGeometry x="4" y="28" width="68" height="530" as="geometry"/>
+        </mxCell>
+        <mxCell id="31" value="PCD &amp;gt;&lt;br&gt;PCPlus4D &amp;gt;&lt;br&gt;InstrD &amp;gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1.5;fontSize=9;fontStyle=0;align=right;verticalAlign=top;opacity=100;" vertex="1" parent="28">
+          <mxGeometry x="72" y="28" width="68" height="530" as="geometry"/>
+        </mxCell>
+        <mxCell id="32" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fef3c7;strokeColor=#b45309;strokeWidth=1.5;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;opacity=100;" vertex="1" parent="1">
+          <mxGeometry x="420" y="960" width="170" height="210" as="geometry"/>
+        </mxCell>
+        <mxCell id="33" value="&lt;b&gt;Branch_Predictor&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#b45309;strokeColor=#b45309;strokeWidth=1.5;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;opacity=100;" vertex="1" parent="32">
+          <mxGeometry x="0" y="0" width="170" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="34" value="&amp;gt; clk, reset, stall&lt;br&gt;&amp;gt; read_addr (PCF)&lt;br&gt;&amp;gt; write_addr, taken&lt;br&gt;&amp;gt; targets" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1.5;fontSize=9;fontStyle=0;align=left;verticalAlign=top;opacity=100;" vertex="1" parent="32">
+          <mxGeometry x="4" y="28" width="81" height="180" as="geometry"/>
+        </mxCell>
+        <mxCell id="35" value="branch_pred_sel/target &amp;gt;&lt;br&gt;mispred_sel/target &amp;gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1.5;fontSize=9;fontStyle=0;align=right;verticalAlign=top;opacity=100;" vertex="1" parent="32">
+          <mxGeometry x="85" y="28" width="81" height="180" as="geometry"/>
+        </mxCell>
+        <mxCell id="36" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ecfdf5;strokeColor=#047857;strokeWidth=1.5;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;opacity=100;" vertex="1" parent="1">
+          <mxGeometry x="625" y="310" width="430" height="230" as="geometry"/>
+        </mxCell>
+        <mxCell id="37" value="&lt;b&gt;ControlUnit (controlunit)&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#047857;strokeColor=#047857;strokeWidth=1.5;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;opacity=100;" vertex="1" parent="36">
+          <mxGeometry x="0" y="0" width="430" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="38" value="&amp;gt; opcode [31:26]&lt;br&gt;&amp;gt; funct [5:0]&lt;br&gt;&amp;gt; rs [25:21]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1.5;fontSize=9;fontStyle=0;align=left;verticalAlign=top;opacity=100;" vertex="1" parent="36">
+          <mxGeometry x="4" y="28" width="211" height="200" as="geometry"/>
+        </mxCell>
+        <mxCell id="39" value="RegDst, ALUSrc, MemToReg, RegWrite &amp;gt;&lt;br&gt;MemWrite, Branch, Jump, ALUControl &amp;gt;&lt;br&gt;is_signed, MemSize, MemUnsigned, ExtOp &amp;gt;&lt;br&gt;Bne, hi/lo_write, HILOSrc, cp0_write &amp;gt;&lt;br&gt;is_syscall, is_break, is_undefined &amp;gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1.5;fontSize=9;fontStyle=0;align=right;verticalAlign=top;opacity=100;" vertex="1" parent="36">
+          <mxGeometry x="215" y="28" width="211" height="200" as="geometry"/>
+        </mxCell>
+        <mxCell id="40" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ecfdf5;strokeColor=#047857;strokeWidth=1.5;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;opacity=100;" vertex="1" parent="1">
+          <mxGeometry x="625" y="565" width="430" height="185" as="geometry"/>
+        </mxCell>
+        <mxCell id="41" value="&lt;b&gt;RegisterFile (registers)&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#047857;strokeColor=#047857;strokeWidth=1.5;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;opacity=100;" vertex="1" parent="40">
+          <mxGeometry x="0" y="0" width="430" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="42" value="&amp;gt; Clock, reset, RegWriteW&lt;br&gt;&amp;gt; Address1Read, Address2Read&lt;br&gt;&amp;gt; Address3Write, WriteData&lt;br&gt;&amp;gt; is_mfc0_W" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1.5;fontSize=9;fontStyle=0;align=left;verticalAlign=top;opacity=100;" vertex="1" parent="40">
+          <mxGeometry x="4" y="28" width="211" height="155" as="geometry"/>
+        </mxCell>
+        <mxCell id="43" value="ReadData1D_raw &amp;gt;&lt;br&gt;ReadData2D_raw &amp;gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1.5;fontSize=9;fontStyle=0;align=right;verticalAlign=top;opacity=100;" vertex="1" parent="40">
+          <mxGeometry x="215" y="28" width="211" height="155" as="geometry"/>
+        </mxCell>
+        <mxCell id="44" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ecfdf5;strokeColor=#047857;strokeWidth=1.5;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;opacity=100;" vertex="1" parent="1">
+          <mxGeometry x="625" y="775" width="205" height="125" as="geometry"/>
+        </mxCell>
+        <mxCell id="45" value="&lt;b&gt;Sign_Extand&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#047857;strokeColor=#047857;strokeWidth=1.5;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;opacity=100;" vertex="1" parent="44">
+          <mxGeometry x="0" y="0" width="205" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="46" value="&amp;gt; in [15:0]&lt;br&gt;&amp;gt; ExtOpD" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1.5;fontSize=9;fontStyle=0;align=left;verticalAlign=top;opacity=100;" vertex="1" parent="44">
+          <mxGeometry x="4" y="28" width="98" height="95" as="geometry"/>
+        </mxCell>
+        <mxCell id="47" value="SignImmD &amp;gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1.5;fontSize=9;fontStyle=0;align=right;verticalAlign=top;opacity=100;" vertex="1" parent="44">
+          <mxGeometry x="102" y="28" width="98" height="95" as="geometry"/>
+        </mxCell>
+        <mxCell id="48" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ecfdf5;strokeColor=#047857;strokeWidth=1.5;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;opacity=100;" vertex="1" parent="1">
+          <mxGeometry x="850" y="775" width="205" height="125" as="geometry"/>
+        </mxCell>
+        <mxCell id="49" value="&lt;b&gt;Branch_Unit&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#047857;strokeColor=#047857;strokeWidth=1.5;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;opacity=100;" vertex="1" parent="48">
+          <mxGeometry x="0" y="0" width="205" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="50" value="&amp;gt; opcode, rt, BranchD&lt;br&gt;&amp;gt; rs_for_branch, zero" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1.5;fontSize=9;fontStyle=0;align=left;verticalAlign=top;opacity=100;" vertex="1" parent="48">
+          <mxGeometry x="4" y="28" width="98" height="95" as="geometry"/>
+        </mxCell>
+        <mxCell id="51" value="branch_taken_D &amp;gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1.5;fontSize=9;fontStyle=0;align=right;verticalAlign=top;opacity=100;" vertex="1" parent="48">
+          <mxGeometry x="102" y="28" width="98" height="95" as="geometry"/>
+        </mxCell>
+        <mxCell id="52" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d1fae5;strokeColor=#065f46;strokeWidth=1.5;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;opacity=100;" vertex="1" parent="1">
+          <mxGeometry x="625" y="925" width="430" height="240" as="geometry"/>
+        </mxCell>
+        <mxCell id="53" value="&lt;b&gt;ID_Bypass_Branch_Unit&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#065f46;strokeColor=#065f46;strokeWidth=1.5;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;opacity=100;" vertex="1" parent="52">
+          <mxGeometry x="0" y="0" width="430" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="54" value="&amp;gt; InstrD, PCPlus4D, SignImmD&lt;br&gt;&amp;gt; ReadData1/2D_raw, ResultW, ALUOutM&lt;br&gt;&amp;gt; ForwardAD/BD, BranchD, JumpD, StallD" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1.5;fontSize=9;fontStyle=0;align=left;verticalAlign=top;opacity=100;" vertex="1" parent="52">
+          <mxGeometry x="4" y="28" width="211" height="210" as="geometry"/>
+        </mxCell>
+        <mxCell id="55" value="ReadData1D, ReadData2D &amp;gt;&lt;br&gt;rs_for_branch, branch_zero, jr_sel &amp;gt;&lt;br&gt;branch/jump_write_target &amp; enable &amp;gt;&lt;br&gt;uses_rsD, uses_rtD, is_mfc0_W &amp;gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1.5;fontSize=9;fontStyle=0;align=right;verticalAlign=top;opacity=100;" vertex="1" parent="52">
+          <mxGeometry x="215" y="28" width="211" height="210" as="geometry"/>
+        </mxCell>
+        <mxCell id="56" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e2e8f0;strokeColor=#334155;strokeWidth=1.5;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;opacity=100;" vertex="1" parent="1">
+          <mxGeometry x="1100" y="320" width="140" height="820" as="geometry"/>
+        </mxCell>
+        <mxCell id="57" value="&lt;b&gt;ID_EX_reg&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#334155;strokeColor=#334155;strokeWidth=1.5;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;opacity=100;" vertex="1" parent="56">
+          <mxGeometry x="0" y="0" width="140" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="58" value="&amp;gt; clock, reset&lt;br&gt;&amp;gt; flush (id_ex_flush)&lt;br&gt;&amp;gt; Control*D&lt;br&gt;&amp;gt; ReadData1/2D&lt;br&gt;&amp;gt; SignImmD&lt;br&gt;&amp;gt; RsD, RtD, RdD&lt;br&gt;&amp;gt; shamtD, PCPlus4D&lt;br&gt;&amp;gt; PCD, InstrD" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1.5;fontSize=9;fontStyle=0;align=left;verticalAlign=top;opacity=100;" vertex="1" parent="56">
+          <mxGeometry x="4" y="28" width="66" height="790" as="geometry"/>
+        </mxCell>
+        <mxCell id="59" value="Control*E &amp;gt;&lt;br&gt;ReadData1/2E &amp;gt;&lt;br&gt;SignImmE &amp;gt;&lt;br&gt;RsE, RtE, RdE &amp;gt;&lt;br&gt;shamtE, PCPlus4E &amp;gt;&lt;br&gt;PCE, InstrE &amp;gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1.5;fontSize=9;fontStyle=0;align=right;verticalAlign=top;opacity=100;" vertex="1" parent="56">
+          <mxGeometry x="70" y="28" width="66" height="790" as="geometry"/>
+        </mxCell>
+        <mxCell id="60" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fffbeb;strokeColor=#d97706;strokeWidth=1.5;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;opacity=100;" vertex="1" parent="1">
+          <mxGeometry x="1280" y="310" width="230" height="160" as="geometry"/>
+        </mxCell>
+        <mxCell id="61" value="&lt;b&gt;mux_3x1 (ForwardA)&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d97706;strokeColor=#d97706;strokeWidth=1.5;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;opacity=100;" vertex="1" parent="60">
+          <mxGeometry x="0" y="0" width="230" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="62" value="&amp;gt; ReadData1E&lt;br&gt;&amp;gt; ResultW&lt;br&gt;&amp;gt; ALUOutM&lt;br&gt;&amp;gt; ForwardAE" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1.5;fontSize=9;fontStyle=0;align=left;verticalAlign=top;opacity=100;" vertex="1" parent="60">
+          <mxGeometry x="4" y="28" width="111" height="130" as="geometry"/>
+        </mxCell>
+        <mxCell id="63" value="SrcAE_forwarded &amp;gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1.5;fontSize=9;fontStyle=0;align=right;verticalAlign=top;opacity=100;" vertex="1" parent="60">
+          <mxGeometry x="115" y="28" width="111" height="130" as="geometry"/>
+        </mxCell>
+        <mxCell id="64" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fffbeb;strokeColor=#d97706;strokeWidth=1.5;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;opacity=100;" vertex="1" parent="1">
+          <mxGeometry x="1280" y="495" width="230" height="160" as="geometry"/>
+        </mxCell>
+        <mxCell id="65" value="&lt;b&gt;mux_3x1 (ForwardB)&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d97706;strokeColor=#d97706;strokeWidth=1.5;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;opacity=100;" vertex="1" parent="64">
+          <mxGeometry x="0" y="0" width="230" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="66" value="&amp;gt; ReadData2E&lt;br&gt;&amp;gt; ResultW&lt;br&gt;&amp;gt; ALUOutM&lt;br&gt;&amp;gt; ForwardBE" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1.5;fontSize=9;fontStyle=0;align=left;verticalAlign=top;opacity=100;" vertex="1" parent="64">
+          <mxGeometry x="4" y="28" width="111" height="130" as="geometry"/>
+        </mxCell>
+        <mxCell id="67" value="WriteDataE_fwd &amp;gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1.5;fontSize=9;fontStyle=0;align=right;verticalAlign=top;opacity=100;" vertex="1" parent="64">
+          <mxGeometry x="115" y="28" width="111" height="130" as="geometry"/>
+        </mxCell>
+        <mxCell id="68" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fffbeb;strokeColor=#d97706;strokeWidth=1.5;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;opacity=100;" vertex="1" parent="1">
+          <mxGeometry x="1280" y="680" width="230" height="135" as="geometry"/>
+        </mxCell>
+        <mxCell id="69" value="&lt;b&gt;mux_2x1 (ALUSrc)&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d97706;strokeColor=#d97706;strokeWidth=1.5;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;opacity=100;" vertex="1" parent="68">
+          <mxGeometry x="0" y="0" width="230" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="70" value="&amp;gt; WriteDataE_fwd&lt;br&gt;&amp;gt; SignImmE&lt;br&gt;&amp;gt; ALUSrcE" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1.5;fontSize=9;fontStyle=0;align=left;verticalAlign=top;opacity=100;" vertex="1" parent="68">
+          <mxGeometry x="4" y="28" width="111" height="105" as="geometry"/>
+        </mxCell>
+        <mxCell id="71" value="SrcBE_final &amp;gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1.5;fontSize=9;fontStyle=0;align=right;verticalAlign=top;opacity=100;" vertex="1" parent="68">
+          <mxGeometry x="115" y="28" width="111" height="105" as="geometry"/>
+        </mxCell>
+        <mxCell id="72" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fef3c7;strokeColor=#b45309;strokeWidth=1.5;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;opacity=100;" vertex="1" parent="1">
+          <mxGeometry x="1540" y="310" width="280" height="210" as="geometry"/>
+        </mxCell>
+        <mxCell id="73" value="&lt;b&gt;ALU_32_bits (ALU)&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#b45309;strokeColor=#b45309;strokeWidth=1.5;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;opacity=100;" vertex="1" parent="72">
+          <mxGeometry x="0" y="0" width="280" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="74" value="&amp;gt; SrcAE_fwd, SrcBE_final&lt;br&gt;&amp;gt; ALUControlE, is_signedE&lt;br&gt;&amp;gt; shamtE" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1.5;fontSize=9;fontStyle=0;align=left;verticalAlign=top;opacity=100;" vertex="1" parent="72">
+          <mxGeometry x="4" y="28" width="136" height="180" as="geometry"/>
+        </mxCell>
+        <mxCell id="75" value="ALUResult[63:0] &amp;gt;&lt;br&gt;Zero, Overflow &amp;gt;&lt;br&gt;divide_by_zeroE &amp;gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1.5;fontSize=9;fontStyle=0;align=right;verticalAlign=top;opacity=100;" vertex="1" parent="72">
+          <mxGeometry x="140" y="28" width="136" height="180" as="geometry"/>
+        </mxCell>
+        <mxCell id="76" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fef3c7;strokeColor=#b45309;strokeWidth=1.5;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;opacity=100;" vertex="1" parent="1">
+          <mxGeometry x="1540" y="540" width="280" height="155" as="geometry"/>
+        </mxCell>
+        <mxCell id="77" value="&lt;b&gt;HILO_Regs&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#b45309;strokeColor=#b45309;strokeWidth=1.5;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;opacity=100;" vertex="1" parent="76">
+          <mxGeometry x="0" y="0" width="280" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="78" value="&amp;gt; clock, reset&lt;br&gt;&amp;gt; hi_in_E, lo_in_E&lt;br&gt;&amp;gt; hi/lo_writeE_eff" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1.5;fontSize=9;fontStyle=0;align=left;verticalAlign=top;opacity=100;" vertex="1" parent="76">
+          <mxGeometry x="4" y="28" width="136" height="125" as="geometry"/>
+        </mxCell>
+        <mxCell id="79" value="HI &amp;gt;&lt;br&gt;LO &amp;gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1.5;fontSize=9;fontStyle=0;align=right;verticalAlign=top;opacity=100;" vertex="1" parent="76">
+          <mxGeometry x="140" y="28" width="136" height="125" as="geometry"/>
+        </mxCell>
+        <mxCell id="80" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fef2f2;strokeColor=#b91c1c;strokeWidth=1.5;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;opacity=100;" vertex="1" parent="1">
+          <mxGeometry x="1540" y="715" width="280" height="175" as="geometry"/>
+        </mxCell>
+        <mxCell id="81" value="&lt;b&gt;Coprocessor0 (cp0_inst)&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#b91c1c;strokeColor=#b91c1c;strokeWidth=1.5;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;opacity=100;" vertex="1" parent="80">
+          <mxGeometry x="0" y="0" width="280" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="82" value="&amp;gt; clock, reset, RdE, alt_cause_E&lt;br&gt;&amp;gt; cp0_writeE_eff, WriteDataE_fwd&lt;br&gt;&amp;gt; exception_active/cause/epc" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1.5;fontSize=9;fontStyle=0;align=left;verticalAlign=top;opacity=100;" vertex="1" parent="80">
+          <mxGeometry x="4" y="28" width="136" height="145" as="geometry"/>
+        </mxCell>
+        <mxCell id="83" value="cp0_read_dataE &amp;gt;&lt;br&gt;Cause_out &amp;gt;&lt;br&gt;EPC_out &amp;gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1.5;fontSize=9;fontStyle=0;align=right;verticalAlign=top;opacity=100;" vertex="1" parent="80">
+          <mxGeometry x="140" y="28" width="136" height="145" as="geometry"/>
+        </mxCell>
+        <mxCell id="84" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fef9c3;strokeColor=#a16207;strokeWidth=1.5;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;opacity=100;" vertex="1" parent="1">
+          <mxGeometry x="1280" y="920" width="540" height="200" as="geometry"/>
+        </mxCell>
+        <mxCell id="85" value="&lt;b&gt;EX_Result_Unit (ex_result_unit)&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#a16207;strokeColor=#a16207;strokeWidth=1.5;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;opacity=100;" vertex="1" parent="84">
+          <mxGeometry x="0" y="0" width="540" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="86" value="&amp;gt; InstrE, ALUResult64E, SrcAE_fwd, PCPlus4E&lt;br&gt;&amp;gt; HI, LO, cp0_read_dataE&lt;br&gt;&amp;gt; HILOSrcE, MemToRegE, RegDstE, RtE, RdE" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1.5;fontSize=9;fontStyle=0;align=left;verticalAlign=top;opacity=100;" vertex="1" parent="84">
+          <mxGeometry x="4" y="28" width="266" height="170" as="geometry"/>
+        </mxCell>
+        <mxCell id="87" value="hi_in_E, lo_in_E, alt_cause_E &amp;gt;&lt;br&gt;ALUOutFinalE[31:0] &amp;gt;&lt;br&gt;WriteRegE[4:0] &amp;gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1.5;fontSize=9;fontStyle=0;align=right;verticalAlign=top;opacity=100;" vertex="1" parent="84">
+          <mxGeometry x="270" y="28" width="266" height="170" as="geometry"/>
+        </mxCell>
+        <mxCell id="88" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e2e8f0;strokeColor=#334155;strokeWidth=1.5;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;opacity=100;" vertex="1" parent="1">
+          <mxGeometry x="1865" y="360" width="135" height="740" as="geometry"/>
+        </mxCell>
+        <mxCell id="89" value="&lt;b&gt;EX_MEM_reg&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#334155;strokeColor=#334155;strokeWidth=1.5;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;opacity=100;" vertex="1" parent="88">
+          <mxGeometry x="0" y="0" width="135" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="90" value="&amp;gt; clock, reset&lt;br&gt;&amp;gt; RegWriteE_eff&lt;br&gt;&amp;gt; MemToRegE, MemWriteE_eff&lt;br&gt;&amp;gt; MemSizeE, MemUnsignedE&lt;br&gt;&amp;gt; ALUOutFinalE, WriteDataE_fwd&lt;br&gt;&amp;gt; WriteRegE, PCPlus4E, PCE" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1.5;fontSize=9;fontStyle=0;align=left;verticalAlign=top;opacity=100;" vertex="1" parent="88">
+          <mxGeometry x="4" y="28" width="63" height="710" as="geometry"/>
+        </mxCell>
+        <mxCell id="91" value="RegWriteM, MemToRegM &amp;gt;&lt;br&gt;MemWriteM, MemSizeM &amp;gt;&lt;br&gt;MemUnsignedM, ALUOutM &amp;gt;&lt;br&gt;WriteDataM, WriteRegM &amp;gt;&lt;br&gt;PCPlus4M, PCM &amp;gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1.5;fontSize=9;fontStyle=0;align=right;verticalAlign=top;opacity=100;" vertex="1" parent="88">
+          <mxGeometry x="67" y="28" width="63" height="710" as="geometry"/>
+        </mxCell>
+        <mxCell id="92" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f3e8ff;strokeColor=#7e22ce;strokeWidth=1.5;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;opacity=100;" vertex="1" parent="1">
+          <mxGeometry x="2035" y="480" width="250" height="320" as="geometry"/>
+        </mxCell>
+        <mxCell id="93" value="&lt;b&gt;MEM System Bus Interface&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#7e22ce;strokeColor=#7e22ce;strokeWidth=1.5;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;opacity=100;" vertex="1" parent="92">
+          <mxGeometry x="0" y="0" width="250" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="94" value="&amp;gt; ALUOutM, WriteDataM&lt;br&gt;&amp;gt; MemWriteM, MemToRegM&lt;br&gt;&amp;gt; MemSizeM, MemUnsignedM" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1.5;fontSize=9;fontStyle=0;align=left;verticalAlign=top;opacity=100;" vertex="1" parent="92">
+          <mxGeometry x="4" y="28" width="121" height="290" as="geometry"/>
+        </mxCell>
+        <mxCell id="95" value="MemAddrM &amp;gt;&lt;br&gt;MemWriteDataM &amp;gt;&lt;br&gt;MemWriteM_out &amp;gt;&lt;br&gt;MemReadM_out &amp;gt;&lt;br&gt;MemSizeM/UnsignedM_out &amp;gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1.5;fontSize=9;fontStyle=0;align=right;verticalAlign=top;opacity=100;" vertex="1" parent="92">
+          <mxGeometry x="125" y="28" width="121" height="290" as="geometry"/>
+        </mxCell>
+        <mxCell id="96" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e2e8f0;strokeColor=#334155;strokeWidth=1.5;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;opacity=100;" vertex="1" parent="1">
+          <mxGeometry x="2315" y="420" width="125" height="620" as="geometry"/>
+        </mxCell>
+        <mxCell id="97" value="&lt;b&gt;MEM_WB_reg&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#334155;strokeColor=#334155;strokeWidth=1.5;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;opacity=100;" vertex="1" parent="96">
+          <mxGeometry x="0" y="0" width="125" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="98" value="&amp;gt; clock, reset&lt;br&gt;&amp;gt; RegWriteM, MemToRegM&lt;br&gt;&amp;gt; ALUOutM, ReadDataM&lt;br&gt;&amp;gt; WriteRegM, PCPlus4M" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1.5;fontSize=9;fontStyle=0;align=left;verticalAlign=top;opacity=100;" vertex="1" parent="96">
+          <mxGeometry x="4" y="28" width="58" height="590" as="geometry"/>
+        </mxCell>
+        <mxCell id="99" value="RegWriteW, MemToRegW &amp;gt;&lt;br&gt;ALUOutW, WriteRegW &amp;gt;&lt;br&gt;PCPlus4W, PCW &amp;gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1.5;fontSize=9;fontStyle=0;align=right;verticalAlign=top;opacity=100;" vertex="1" parent="96">
+          <mxGeometry x="62" y="28" width="58" height="590" as="geometry"/>
+        </mxCell>
+        <mxCell id="100" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fce7f3;strokeColor=#be185d;strokeWidth=1.5;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;opacity=100;" vertex="1" parent="1">
+          <mxGeometry x="2475" y="560" width="190" height="250" as="geometry"/>
+        </mxCell>
+        <mxCell id="101" value="&lt;b&gt;mux_2x1 (WB Mux)&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#be185d;strokeColor=#be185d;strokeWidth=1.5;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;opacity=100;" vertex="1" parent="100">
+          <mxGeometry x="0" y="0" width="190" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="102" value="&amp;gt; MuxIn1: ALUOutW&lt;br&gt;&amp;gt; MuxIn2: MemReadDataW&lt;br&gt;&amp;gt; sel: MemToRegW==3'b001" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1.5;fontSize=9;fontStyle=0;align=left;verticalAlign=top;opacity=100;" vertex="1" parent="100">
+          <mxGeometry x="4" y="28" width="91" height="220" as="geometry"/>
+        </mxCell>
+        <mxCell id="103" value="ResultW[31:0] &amp;gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1.5;fontSize=9;fontStyle=0;align=right;verticalAlign=top;opacity=100;" vertex="1" parent="100">
+          <mxGeometry x="95" y="28" width="91" height="220" as="geometry"/>
+        </mxCell>
+        <mxCell id="104" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ede9fe;strokeColor=#5b21b6;strokeWidth=1.5;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;opacity=100;" vertex="1" parent="1">
+          <mxGeometry x="40" y="1280" width="680" height="150" as="geometry"/>
+        </mxCell>
+        <mxCell id="105" value="&lt;b&gt;Flash_Memory (u_flash) - Instruction Bus&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#5b21b6;strokeColor=#5b21b6;strokeWidth=1.5;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;opacity=100;" vertex="1" parent="104">
+          <mxGeometry x="0" y="0" width="680" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="106" value="&amp;gt; IBus_HADDR, IBus_HTRANS, IBus_HSIZE, IBus_HWRITE" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1.5;fontSize=9;fontStyle=0;align=left;verticalAlign=top;opacity=100;" vertex="1" parent="104">
+          <mxGeometry x="4" y="28" width="336" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="107" value="IBus_HRDATA (InstrF), IBus_HREADY, IBus_HRESP &amp;gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1.5;fontSize=9;fontStyle=0;align=right;verticalAlign=top;opacity=100;" vertex="1" parent="104">
+          <mxGeometry x="340" y="28" width="336" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="108" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e0f2fe;strokeColor=#0369a1;strokeWidth=1.5;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;opacity=100;" vertex="1" parent="1">
+          <mxGeometry x="1560" y="1280" width="1100" height="150" as="geometry"/>
+        </mxCell>
+        <mxCell id="109" value="&lt;b&gt;AHB-Lite System Bus (ahb_decoder + ahb_slave_mux + RAM/GPIO/APB)&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#0369a1;strokeColor=#0369a1;strokeWidth=1.5;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;opacity=100;" vertex="1" parent="108">
+          <mxGeometry x="0" y="0" width="1100" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="110" value="&amp;gt; MemAddrM, MemWriteDataM, MemWriteM_out, MemReadM_out, MemSizeM_out, MemUnsignedM_out" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1.5;fontSize=9;fontStyle=0;align=left;verticalAlign=top;opacity=100;" vertex="1" parent="108">
+          <mxGeometry x="4" y="28" width="546" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="111" value="MemReadDataW &amp;gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1.5;fontSize=9;fontStyle=0;align=right;verticalAlign=top;opacity=100;" vertex="1" parent="108">
+          <mxGeometry x="550" y="28" width="546" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="112" value="PCInput" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1d4ed8;strokeWidth=1.5;fontSize=9;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="16" target="20">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="113" value="PCF" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1d4ed8;strokeWidth=1.5;fontSize=9;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="20" target="24">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="114" value="PCF" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1d4ed8;strokeWidth=1.5;fontSize=9;exitX=1.0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="20" target="28">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="115" value="PCPlus4F" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1d4ed8;strokeWidth=1.5;fontSize=9;exitX=1.0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="24" target="28">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="116" value="IBus_HADDR/HTRANS" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#5b21b6;strokeWidth=1.5;fontSize=9;exitX=0.0;exitY=0.8;exitDx=0;exitDy=0;entryX=0.2;entryY=0.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="16" target="104">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="117" value="IBus_HRDATA (InstrF)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#5b21b6;strokeWidth=1.5;fontSize=9;exitX=0.8;exitY=0.0;exitDx=0;exitDy=0;entryX=0.0;entryY=0.85;entryDx=0;entryDy=0;" edge="1" parent="1" source="104" target="28">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="118" value="InstrD" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#047857;strokeWidth=1.5;fontSize=9;exitX=1.0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="28" target="36">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="119" value="InstrD" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#047857;strokeWidth=1.5;fontSize=9;exitX=1.0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="28" target="40">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="120" value="InstrD[15:0]" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#047857;strokeWidth=1.5;fontSize=9;exitX=1.0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="28" target="44">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="121" value="Control*D" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#047857;strokeWidth=1.5;fontSize=9;exitX=1.0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="36" target="56">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="122" value="ReadData1/2D" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#047857;strokeWidth=1.5;fontSize=9;exitX=1.0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="52" target="56">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="123" value="ReadData1E" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#d97706;strokeWidth=1.5;fontSize=9;exitX=1.0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="56" target="60">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="124" value="ReadData2E" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#d97706;strokeWidth=1.5;fontSize=9;exitX=1.0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="56" target="64">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="125" value="SignImmE" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#d97706;strokeWidth=1.5;fontSize=9;exitX=1.0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="56" target="68">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="126" value="SrcAE_fwd" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#b45309;strokeWidth=1.5;fontSize=9;exitX=1.0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="60" target="72">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="127" value="SrcBE_final" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#b45309;strokeWidth=1.5;fontSize=9;exitX=1.0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="68" target="72">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="128" value="ALUResult64E" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#a16207;strokeWidth=1.5;fontSize=9;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.7;entryY=0.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="72" target="84">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="129" value="ALUOutFinalE, WriteRegE" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#a16207;strokeWidth=1.5;fontSize=9;exitX=1.0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="84" target="88">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="130" value="MEM signals" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#7e22ce;strokeWidth=1.5;fontSize=9;exitX=1.0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="88" target="92">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="131" value="ALUOutM, WriteRegM" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.5;fontSize=9;exitX=1.0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="88" target="96">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="132" value="System Bus Req" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0369a1;strokeWidth=1.5;fontSize=9;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.3;entryY=0.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="92" target="108">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="133" value="MemReadDataW" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0369a1;strokeWidth=1.5;fontSize=9;exitX=0.9;exitY=0.0;exitDx=0;exitDy=0;entryX=0.5;entryY=1.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="108" target="100">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="134" value="ALUOutW, MemToRegW" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#be185d;strokeWidth=1.5;fontSize=9;exitX=1.0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="96" target="100">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="135" value="ResultW" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#ea580c;strokeWidth=1.5;fontSize=9;exitX=1.0;exitY=0.5;exitDx=0;exitDy=0;entryX=1.0;entryY=0.2;entryDx=0;entryDy=0;dashed=1;" edge="1" parent="1" source="100" target="40">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="136" value="exception_active/cause/epc" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#b91c1c;strokeWidth=1.5;fontSize=9;exitX=1.0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.0;entryY=0.5;entryDx=0;entryDy=0;dashed=1;" edge="1" parent="1" source="8" target="80">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="137" value="ForwardAE" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#c2410c;strokeWidth=1.5;fontSize=9;exitX=1.0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.0;entryY=0.5;entryDx=0;entryDy=0;dashed=1;" edge="1" parent="1" source="12" target="60">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="138" value="ForwardBE" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#c2410c;strokeWidth=1.5;fontSize=9;exitX=1.0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.0;entryY=0.5;entryDx=0;entryDy=0;dashed=1;" edge="1" parent="1" source="12" target="64">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

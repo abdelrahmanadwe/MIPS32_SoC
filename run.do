@@ -41,7 +41,7 @@ if {$test_name == "test1"} {
 echo "Running test: $test_name using $mem_file"
 
 # Compile the design (compile UART package and SystemVerilog files first)
-vlog -sv rtl/periph/uart/common/uart_defs.sv rtl/periph/uart/common/baud_generator.sv rtl/periph/uart/rx/*.sv rtl/periph/uart/tx/*.sv rtl/periph/uart/uart_reg_file.sv rtl/periph/uart/uart_top.sv rtl/periph/uart/UART.sv rtl/mips/*.v rtl/mips/*.sv rtl/ram/*.v rtl/periph/*.v rtl/periph/gpio/*.v rtl/bus/*.v rtl/*.v tb/*.v
+vlog -sv rtl/periph/uart/common/uart_defs.sv rtl/periph/uart/common/baud_generator.sv rtl/periph/uart/rx/*.sv rtl/periph/uart/tx/*.sv rtl/periph/uart/uart_reg_file.sv rtl/periph/uart/uart_top.sv rtl/periph/uart/UART.sv rtl/mips/*.v rtl/mips/*.sv rtl/flash/*.v rtl/ram/*.v rtl/periph/*.v rtl/periph/gpio/*.v rtl/bus/*.v rtl/*.v tb/*.v
 
 set top_tb "Pipelined_MIPS_Microprocessor_tb"
 if {$argc >= 2} {

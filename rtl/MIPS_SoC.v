@@ -1,16 +1,16 @@
 // =============================================================================
 // MIPS_SoC.v
-// Top-Level System-on-Chip (SoC) Architecture
+// Top-Level System-on-Chip (SoC) Architecture (Harvard AHB-Lite Dual-Bus)
 // Integrates:
 //   - 5-Stage Pipelined MIPS Core (with Dynamic Branch Predictor & CP0)
-//   - AHB-Lite Bus Decoder & Master Adapter
+//   - Instruction Bus (AHB-Lite I-Bus) -> External Flash Memory (ROM)
+//   - System Bus (AHB-Lite S-Bus)      -> Decoder, Data RAM, GPIO, APB Bridge
 //   - AHB-Lite Data Memory (RAM) Slave (4-bank BRAM with byte-enables)
 //   - AHB-Lite GPIO Peripheral (cmsdk_ahb_gpio)
 //   - AHB-to-APB Subsystem Bridge (ahb_to_apb)
 //   - APB Timer Peripheral (cmsdk_apb_timer)
 //   - APB UART Peripheral (Custom Configurable UART with UVM verification)
-//   - AHB-Lite Default Slave
-//   - AHB-Lite Slave Multiplexer
+//   - AHB-Lite Default Slave & Slave Multiplexer
 //   - Bidirectional IO Pad Buffers (JB pin-io, Switch, LEDs)
 // =============================================================================
 
@@ -31,15 +31,26 @@ module MIPS_SoC #(
 );
 
     // =========================================================================
-    // 1. Core Memory Interface Wires & Interrupts
+    // 1. Core Bus Interface Wires & Interrupts (Harvard Dual-Bus)
     // =========================================================================
+    // Instruction Bus (I-Bus / AHB-Lite)
+    wire [31:0] ibus_haddr;
+    wire [1:0]  ibus_htrans;
+    wire [2:0]  ibus_hsize;
+    wire        ibus_hwrite;
+    wire [31:0] ibus_hrdata;
+    wire        ibus_hready;
+    wire        ibus_hresp;
+    wire        ibus_hsel_flash = ibus_htrans[1];
+
+    // System Bus (S-Bus / Core MEM-stage interface -> AHB Decoder)
     wire [31:0] core_mem_addr;
     wire [31:0] core_mem_wdata;
     wire        core_mem_write;
     wire        core_mem_read;
     wire [1:0]  core_mem_size;
     wire        core_mem_unsigned;
-    wire [31:0] hrdata_mux;
+    wire [31:0] sys_hrdata_mux;
 
     wire        gpio_int;
     wire        tim_int;
@@ -51,14 +62,21 @@ module MIPS_SoC #(
     // =========================================================================
     // 2. MIPS Pipelined Processor Core Instance
     // =========================================================================
-    Pipelined_MIPS_Microprocessor #(
-        .IM_START_ADDR(IM_START_ADDR),
-        .IM_END_ADDR(IM_END_ADDR)
-    ) core (
+    Pipelined_MIPS_Microprocessor core (
         .clock(CLK_PAD),
         .reset(RST_PAD),
         .hardware_interrupt(effective_interrupt),
 
+        // Instruction Bus (I-Bus)
+        .IBus_HADDR(ibus_haddr),
+        .IBus_HTRANS(ibus_htrans),
+        .IBus_HSIZE(ibus_hsize),
+        .IBus_HWRITE(ibus_hwrite),
+        .IBus_HRDATA(ibus_hrdata),
+        .IBus_HREADY(ibus_hready),
+        .IBus_HRESP(ibus_hresp),
+
+        // System Bus (S-Bus)
         .MemAddrM(core_mem_addr),
         .MemWriteDataM(core_mem_wdata),
         .MemWriteM_out(core_mem_write),
@@ -66,19 +84,40 @@ module MIPS_SoC #(
         .MemSizeM_out(core_mem_size),
         .MemUnsignedM_out(core_mem_unsigned),
 
-        .MemReadDataW(hrdata_mux)
+        .MemReadDataW(sys_hrdata_mux)
     );
 
     // =========================================================================
-    // 3. AHB Bus Signals
+    // 2b. External Flash / Instruction Memory (on Instruction Bus)
     // =========================================================================
-    wire [31:0] haddr_bus;
-    wire [31:0] hwdata_bus;
-    wire        hwrite_bus;
-    wire [2:0]  hsize_bus;
-    wire [1:0]  htrans_bus;
-    wire        huser_bus;
-    wire        hready_bus;
+    Flash_Memory #(
+        .START_ADDR(IM_START_ADDR),
+        .END_ADDR(IM_END_ADDR)
+    ) u_flash (
+        .HCLK(CLK_PAD),
+        .HRESETn(RST_PAD),
+        .HSEL(ibus_hsel_flash),
+        .HREADY(ibus_hready),
+        .HTRANS(ibus_htrans),
+        .HSIZE(ibus_hsize),
+        .HWRITE(ibus_hwrite),
+        .HADDR(ibus_haddr),
+
+        .HREADYOUT(ibus_hready),
+        .HRESP(ibus_hresp),
+        .HRDATA(ibus_hrdata)
+    );
+
+    // =========================================================================
+    // 3. System Bus (AHB-Lite Data & Peripheral Bus) Signals
+    // =========================================================================
+    wire [31:0] sys_haddr;
+    wire [31:0] sys_hwdata;
+    wire        sys_hwrite;
+    wire [2:0]  sys_hsize;
+    wire [1:0]  sys_htrans;
+    wire        sys_huser;
+    wire        sys_hready;
 
     wire        hsel_dm;
     wire        hsel_gpio;
@@ -86,7 +125,7 @@ module MIPS_SoC #(
     wire        hsel_def;
 
     // =========================================================================
-    // 4. AHB Decoder Instance
+    // 4. System Bus AHB Decoder Instance
     // =========================================================================
     ahb_decoder u_ahb_decoder (
         .HCLK(CLK_PAD),
@@ -99,14 +138,14 @@ module MIPS_SoC #(
         .MemSizeM(core_mem_size),
         .MemUnsignedM(core_mem_unsigned),
 
-        .HREADY(hready_bus),
+        .HREADY(sys_hready),
 
-        .HADDR(haddr_bus),
-        .HWDATA(hwdata_bus),
-        .HWRITE(hwrite_bus),
-        .HSIZE(hsize_bus),
-        .HTRANS(htrans_bus),
-        .HUSER(huser_bus),
+        .HADDR(sys_haddr),
+        .HWDATA(sys_hwdata),
+        .HWRITE(sys_hwrite),
+        .HSIZE(sys_hsize),
+        .HTRANS(sys_htrans),
+        .HUSER(sys_huser),
 
         .HSEL_DM(hsel_dm),
         .HSEL_GPIO(hsel_gpio),
@@ -128,13 +167,13 @@ module MIPS_SoC #(
         .HCLK(CLK_PAD),
         .HRESETn(RST_PAD),
         .HSEL(hsel_dm),
-        .HREADY(hready_bus),
-        .HTRANS(htrans_bus),
-        .HSIZE(hsize_bus),
-        .HWRITE(hwrite_bus),
-        .HADDR(haddr_bus),
-        .HWDATA(hwdata_bus),
-        .HUSER(huser_bus),
+        .HREADY(sys_hready),
+        .HTRANS(sys_htrans),
+        .HSIZE(sys_hsize),
+        .HWRITE(sys_hwrite),
+        .HADDR(sys_haddr),
+        .HWDATA(sys_hwdata),
+        .HUSER(sys_huser),
 
         .HREADYOUT(hreadyout_dm),
         .HRESP(hresp_dm),
@@ -161,12 +200,12 @@ module MIPS_SoC #(
         .HRESETn(RST_PAD),
         .FCLK(CLK_PAD),
         .HSEL(hsel_gpio),
-        .HREADY(hready_bus),
-        .HTRANS(htrans_bus),
-        .HSIZE(hsize_bus),
-        .HWRITE(hwrite_bus),
-        .HADDR(haddr_bus[11:0]),
-        .HWDATA(hwdata_bus),
+        .HREADY(sys_hready),
+        .HTRANS(sys_htrans),
+        .HSIZE(sys_hsize),
+        .HWRITE(sys_hwrite),
+        .HADDR(sys_haddr[11:0]),
+        .HWDATA(sys_hwdata),
         .ECOREVNUM(4'b0000),
         .PORTIN(portin_gpio),
 
@@ -213,12 +252,12 @@ module MIPS_SoC #(
         .HCLK(CLK_PAD),
         .HRESETn(RST_PAD),
         .HSEL(hsel_apb),
-        .HREADY(hready_bus),
-        .HTRANS(htrans_bus),
-        .HSIZE(hsize_bus),
-        .HWRITE(hwrite_bus),
-        .HADDR(haddr_bus),
-        .HWDATA(hwdata_bus),
+        .HREADY(sys_hready),
+        .HTRANS(sys_htrans),
+        .HSIZE(sys_hsize),
+        .HWRITE(sys_hwrite),
+        .HADDR(sys_haddr),
+        .HWDATA(sys_hwdata),
 
         .HREADYOUT(hreadyout_apb),
         .HRESP(hresp_apb),
@@ -324,12 +363,12 @@ module MIPS_SoC #(
         .HCLK(CLK_PAD),
         .HRESETn(RST_PAD),
         .HSEL(hsel_def),
-        .HREADY(hready_bus),
-        .HTRANS(htrans_bus),
-        .HSIZE(hsize_bus),
-        .HWRITE(hwrite_bus),
-        .HADDR(haddr_bus),
-        .HWDATA(hwdata_bus),
+        .HREADY(sys_hready),
+        .HTRANS(sys_htrans),
+        .HSIZE(sys_hsize),
+        .HWRITE(sys_hwrite),
+        .HADDR(sys_haddr),
+        .HWDATA(sys_hwdata),
 
         .HREADYOUT(hreadyout_def),
         .HRESP(hresp_def),
@@ -364,8 +403,8 @@ module MIPS_SoC #(
         .HREADYOUT_DEF(hreadyout_def),
         .HRESP_DEF(hresp_def),
 
-        .HRDATA(hrdata_mux),
-        .HREADY(hready_bus),
+        .HRDATA(sys_hrdata_mux),
+        .HREADY(sys_hready),
         .HRESP()
     );
 

@@ -1,0 +1,176 @@
+<?xml version="1.0" ?>
+<mxfile host="app.diagrams.net" type="device">
+  <diagram id="diag1" name="MIPS32 SoC Dual-Bus Architecture">
+    <mxGraphModel dx="1422" dy="794" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2000" pageHeight="1200" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="2" value="MIPS32_SoC Top-Level Harvard Dual-Bus Architecture (Instruction Bus + System Bus)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f1f5f9;strokeColor=#64748b;strokeWidth=1.5;fontSize=16;fontStyle=1;align=center;verticalAlign=middle;opacity=100;" vertex="1" parent="1">
+          <mxGeometry x="20" y="10" width="1960" height="45" as="geometry"/>
+        </mxCell>
+        <mxCell id="3" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#eff6ff;strokeColor=#1d4ed8;strokeWidth=1.5;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;opacity=100;" vertex="1" parent="1">
+          <mxGeometry x="50" y="90" width="460" height="390" as="geometry"/>
+        </mxCell>
+        <mxCell id="4" value="&lt;b&gt;Pipelined_MIPS_Microprocessor (core)&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#1d4ed8;strokeColor=#1d4ed8;strokeWidth=1.5;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;opacity=100;" vertex="1" parent="3">
+          <mxGeometry x="0" y="0" width="460" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="5" value="&amp;gt; clock, reset, hardware_interrupt&lt;br&gt;&amp;gt; IBus_HRDATA, IBus_HREADY, IBus_HRESP&lt;br&gt;&amp;gt; MemReadDataW (sys_hrdata_mux)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1.5;fontSize=9;fontStyle=0;align=left;verticalAlign=top;opacity=100;" vertex="1" parent="3">
+          <mxGeometry x="4" y="28" width="226" height="360" as="geometry"/>
+        </mxCell>
+        <mxCell id="6" value="IBus_HADDR, IBus_HTRANS, IBus_HSIZE, IBus_HWRITE &amp;gt;&lt;br&gt;MemAddrM, MemWriteDataM &amp;gt;&lt;br&gt;MemWriteM_out, MemReadM_out &amp;gt;&lt;br&gt;MemSizeM_out, MemUnsignedM_out &amp;gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1.5;fontSize=9;fontStyle=0;align=right;verticalAlign=top;opacity=100;" vertex="1" parent="3">
+          <mxGeometry x="230" y="28" width="226" height="360" as="geometry"/>
+        </mxCell>
+        <mxCell id="7" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ede9fe;strokeColor=#5b21b6;strokeWidth=1.5;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;opacity=100;" vertex="1" parent="1">
+          <mxGeometry x="50" y="560" width="460" height="260" as="geometry"/>
+        </mxCell>
+        <mxCell id="8" value="&lt;b&gt;Flash_Memory (u_flash) - Instruction Bus&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#5b21b6;strokeColor=#5b21b6;strokeWidth=1.5;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;opacity=100;" vertex="1" parent="7">
+          <mxGeometry x="0" y="0" width="460" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="9" value="&amp;gt; HCLK, HRESETn, HSEL (ibus_hsel_flash)&lt;br&gt;&amp;gt; HREADY, HTRANS, HSIZE, HWRITE, HADDR" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1.5;fontSize=9;fontStyle=0;align=left;verticalAlign=top;opacity=100;" vertex="1" parent="7">
+          <mxGeometry x="4" y="28" width="226" height="230" as="geometry"/>
+        </mxCell>
+        <mxCell id="10" value="HRDATA (ibus_hrdata) &amp;gt;&lt;br&gt;HREADYOUT (ibus_hready) &amp;gt;&lt;br&gt;HRESP (ibus_hresp) &amp;gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1.5;fontSize=9;fontStyle=0;align=right;verticalAlign=top;opacity=100;" vertex="1" parent="7">
+          <mxGeometry x="230" y="28" width="226" height="230" as="geometry"/>
+        </mxCell>
+        <mxCell id="11" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e0f2fe;strokeColor=#0369a1;strokeWidth=1.5;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;opacity=100;" vertex="1" parent="1">
+          <mxGeometry x="640" y="90" width="360" height="320" as="geometry"/>
+        </mxCell>
+        <mxCell id="12" value="&lt;b&gt;ahb_decoder (u_ahb_decoder)&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#0369a1;strokeColor=#0369a1;strokeWidth=1.5;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;opacity=100;" vertex="1" parent="11">
+          <mxGeometry x="0" y="0" width="360" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="13" value="&amp;gt; HCLK, HRESETn, HREADY&lt;br&gt;&amp;gt; MemAddrM, MemWriteDataM&lt;br&gt;&amp;gt; MemWriteM, MemReadM, MemSizeM, MemUnsignedM" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1.5;fontSize=9;fontStyle=0;align=left;verticalAlign=top;opacity=100;" vertex="1" parent="11">
+          <mxGeometry x="4" y="28" width="176" height="290" as="geometry"/>
+        </mxCell>
+        <mxCell id="14" value="HADDR, HWDATA, HWRITE, HSIZE, HTRANS, HUSER &amp;gt;&lt;br&gt;HSEL_DM, HSEL_GPIO, HSEL_APB, HSEL_DEF &amp;gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1.5;fontSize=9;fontStyle=0;align=right;verticalAlign=top;opacity=100;" vertex="1" parent="11">
+          <mxGeometry x="180" y="28" width="176" height="290" as="geometry"/>
+        </mxCell>
+        <mxCell id="15" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e0f2fe;strokeColor=#0369a1;strokeWidth=1.5;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;opacity=100;" vertex="1" parent="1">
+          <mxGeometry x="640" y="480" width="360" height="340" as="geometry"/>
+        </mxCell>
+        <mxCell id="16" value="&lt;b&gt;ahb_slave_mux (u_slave_mux)&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#0369a1;strokeColor=#0369a1;strokeWidth=1.5;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;opacity=100;" vertex="1" parent="15">
+          <mxGeometry x="0" y="0" width="360" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="17" value="&amp;gt; HCLK, HRESETn&lt;br&gt;&amp;gt; HSEL_DM/GPIO/APB/DEF&lt;br&gt;&amp;gt; HRDATA/HREADYOUT/HRESP (DM, GPIO, APB, DEF)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1.5;fontSize=9;fontStyle=0;align=left;verticalAlign=top;opacity=100;" vertex="1" parent="15">
+          <mxGeometry x="4" y="28" width="176" height="310" as="geometry"/>
+        </mxCell>
+        <mxCell id="18" value="HRDATA (sys_hrdata_mux) &amp;gt;&lt;br&gt;HREADY (sys_hready) &amp;gt;&lt;br&gt;HRESP &amp;gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1.5;fontSize=9;fontStyle=0;align=right;verticalAlign=top;opacity=100;" vertex="1" parent="15">
+          <mxGeometry x="180" y="28" width="176" height="310" as="geometry"/>
+        </mxCell>
+        <mxCell id="19" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ecfeff;strokeColor=#0e7490;strokeWidth=1.5;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;opacity=100;" vertex="1" parent="1">
+          <mxGeometry x="1120" y="80" width="360" height="190" as="geometry"/>
+        </mxCell>
+        <mxCell id="20" value="&lt;b&gt;Data_Memory (u_data_memory)&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#0e7490;strokeColor=#0e7490;strokeWidth=1.5;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;opacity=100;" vertex="1" parent="19">
+          <mxGeometry x="0" y="0" width="360" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="21" value="&amp;gt; HCLK, HRESETn, HSEL_DM, HREADY&lt;br&gt;&amp;gt; HTRANS, HSIZE, HWRITE, HADDR, HWDATA, HUSER" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1.5;fontSize=9;fontStyle=0;align=left;verticalAlign=top;opacity=100;" vertex="1" parent="19">
+          <mxGeometry x="4" y="28" width="176" height="160" as="geometry"/>
+        </mxCell>
+        <mxCell id="22" value="HRDATA_DM, HREADYOUT_DM, HRESP_DM &amp;gt;&lt;br&gt;TestValue[15:0] &amp;gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1.5;fontSize=9;fontStyle=0;align=right;verticalAlign=top;opacity=100;" vertex="1" parent="19">
+          <mxGeometry x="180" y="28" width="176" height="160" as="geometry"/>
+        </mxCell>
+        <mxCell id="23" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ecfdf5;strokeColor=#047857;strokeWidth=1.5;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;opacity=100;" vertex="1" parent="1">
+          <mxGeometry x="1120" y="290" width="360" height="210" as="geometry"/>
+        </mxCell>
+        <mxCell id="24" value="&lt;b&gt;cmsdk_ahb_gpio (u_gpio)&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#047857;strokeColor=#047857;strokeWidth=1.5;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;opacity=100;" vertex="1" parent="23">
+          <mxGeometry x="0" y="0" width="360" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="25" value="&amp;gt; HCLK, HRESETn, FCLK, HSEL_GPIO&lt;br&gt;&amp;gt; AHB Bus + PORTIN[15:0]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1.5;fontSize=9;fontStyle=0;align=left;verticalAlign=top;opacity=100;" vertex="1" parent="23">
+          <mxGeometry x="4" y="28" width="176" height="180" as="geometry"/>
+        </mxCell>
+        <mxCell id="26" value="HRDATA_GPIO, HREADYOUT_GPIO, HRESP_GPIO &amp;gt;&lt;br&gt;PORTOUT/EN[15:0], COMBINT (gpio_int) &amp;gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1.5;fontSize=9;fontStyle=0;align=right;verticalAlign=top;opacity=100;" vertex="1" parent="23">
+          <mxGeometry x="180" y="28" width="176" height="180" as="geometry"/>
+        </mxCell>
+        <mxCell id="27" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fef3c7;strokeColor=#b45309;strokeWidth=1.5;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;opacity=100;" vertex="1" parent="1">
+          <mxGeometry x="1120" y="520" width="360" height="230" as="geometry"/>
+        </mxCell>
+        <mxCell id="28" value="&lt;b&gt;ahb_to_apb (u_ahb_to_apb)&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#b45309;strokeColor=#b45309;strokeWidth=1.5;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;opacity=100;" vertex="1" parent="27">
+          <mxGeometry x="0" y="0" width="360" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="29" value="&amp;gt; HCLK, HRESETn, HSEL_APB, HREADY&lt;br&gt;&amp;gt; AHB Bus + PRDATA/PREADY/PSLVERR" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1.5;fontSize=9;fontStyle=0;align=left;verticalAlign=top;opacity=100;" vertex="1" parent="27">
+          <mxGeometry x="4" y="28" width="176" height="200" as="geometry"/>
+        </mxCell>
+        <mxCell id="30" value="HRDATA_APB, HREADYOUT_APB, HRESP_APB &amp;gt;&lt;br&gt;APB Timer &amp; APB UART Buses &amp;gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1.5;fontSize=9;fontStyle=0;align=right;verticalAlign=top;opacity=100;" vertex="1" parent="27">
+          <mxGeometry x="180" y="28" width="176" height="200" as="geometry"/>
+        </mxCell>
+        <mxCell id="31" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f1f5f9;strokeColor=#475569;strokeWidth=1.5;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;opacity=100;" vertex="1" parent="1">
+          <mxGeometry x="1120" y="770" width="360" height="170" as="geometry"/>
+        </mxCell>
+        <mxCell id="32" value="&lt;b&gt;ahb_default_slave (u_def_slave)&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#475569;strokeColor=#475569;strokeWidth=1.5;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;opacity=100;" vertex="1" parent="31">
+          <mxGeometry x="0" y="0" width="360" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="33" value="&amp;gt; HCLK, HRESETn, HSEL_DEF, HREADY&lt;br&gt;&amp;gt; HTRANS, HSIZE, HWRITE, HADDR, HWDATA" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1.5;fontSize=9;fontStyle=0;align=left;verticalAlign=top;opacity=100;" vertex="1" parent="31">
+          <mxGeometry x="4" y="28" width="176" height="140" as="geometry"/>
+        </mxCell>
+        <mxCell id="34" value="HRDATA_DEF, HREADYOUT_DEF, HRESP_DEF &amp;gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1.5;fontSize=9;fontStyle=0;align=right;verticalAlign=top;opacity=100;" vertex="1" parent="31">
+          <mxGeometry x="180" y="28" width="176" height="140" as="geometry"/>
+        </mxCell>
+        <mxCell id="35" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff7ed;strokeColor=#c2410c;strokeWidth=1.5;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;opacity=100;" vertex="1" parent="1">
+          <mxGeometry x="1580" y="290" width="350" height="210" as="geometry"/>
+        </mxCell>
+        <mxCell id="36" value="&lt;b&gt;cmsdk_apb_timer (u_timer)&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#c2410c;strokeColor=#c2410c;strokeWidth=1.5;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;opacity=100;" vertex="1" parent="35">
+          <mxGeometry x="0" y="0" width="350" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="37" value="&amp;gt; PCLK, PCLKG, PRESETn&lt;br&gt;&amp;gt; PSEL, PENABLE, PWRITE, PADDR, PWDATA, EXTIN" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1.5;fontSize=9;fontStyle=0;align=left;verticalAlign=top;opacity=100;" vertex="1" parent="35">
+          <mxGeometry x="4" y="28" width="171" height="180" as="geometry"/>
+        </mxCell>
+        <mxCell id="38" value="PRDATA, PREADY, PSLVERR &amp;gt;&lt;br&gt;TIMERINT (tim_int) &amp;gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1.5;fontSize=9;fontStyle=0;align=right;verticalAlign=top;opacity=100;" vertex="1" parent="35">
+          <mxGeometry x="175" y="28" width="171" height="180" as="geometry"/>
+        </mxCell>
+        <mxCell id="39" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff7ed;strokeColor=#c2410c;strokeWidth=1.5;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;opacity=100;" vertex="1" parent="1">
+          <mxGeometry x="1580" y="530" width="350" height="230" as="geometry"/>
+        </mxCell>
+        <mxCell id="40" value="&lt;b&gt;UART (u_uart)&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#c2410c;strokeColor=#c2410c;strokeWidth=1.5;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;opacity=100;" vertex="1" parent="39">
+          <mxGeometry x="0" y="0" width="350" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="41" value="&amp;gt; PCLK, PRESETn&lt;br&gt;&amp;gt; PSEL, PENABLE, PWRITE, PADDR, PWDATA, rx_serial" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1.5;fontSize=9;fontStyle=0;align=left;verticalAlign=top;opacity=100;" vertex="1" parent="39">
+          <mxGeometry x="4" y="28" width="171" height="200" as="geometry"/>
+        </mxCell>
+        <mxCell id="42" value="PRDATA, PREADY, PSLVERR &amp;gt;&lt;br&gt;tx_serial, irq (uart_int) &amp;gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1.5;fontSize=9;fontStyle=0;align=right;verticalAlign=top;opacity=100;" vertex="1" parent="39">
+          <mxGeometry x="175" y="28" width="171" height="200" as="geometry"/>
+        </mxCell>
+        <mxCell id="43" value="Instruction Bus (I-Bus)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#5b21b6;strokeWidth=2.0;fontSize=9;exitX=0.3;exitY=1.0;exitDx=0;exitDy=0;entryX=0.3;entryY=0.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="3" target="7">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="44" value="IBus_HRDATA" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#5b21b6;strokeWidth=2.0;fontSize=9;exitX=0.7;exitY=0.0;exitDx=0;exitDy=0;entryX=0.7;entryY=1.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="7" target="3">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="45" value="System Bus (MEM Req)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0369a1;strokeWidth=2.0;fontSize=9;exitX=1.0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="3" target="11">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="46" value="sys_hrdata_mux" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0369a1;strokeWidth=2.0;fontSize=9;exitX=1.0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="15" target="3">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="47" value="HSEL_DM + Sys Bus" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0369a1;strokeWidth=1.5;fontSize=9;exitX=1.0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="11" target="19">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="48" value="HSEL_GPIO + Sys Bus" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0369a1;strokeWidth=1.5;fontSize=9;exitX=1.0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="11" target="23">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="49" value="HSEL_APB + Sys Bus" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0369a1;strokeWidth=1.5;fontSize=9;exitX=1.0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="11" target="27">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="50" value="HSEL_DEF + Sys Bus" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0369a1;strokeWidth=1.5;fontSize=9;exitX=1.0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="11" target="31">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="51" value="DM Resp" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0284c7;strokeWidth=1.5;fontSize=9;exitX=1.0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.0;entryY=0.5;entryDx=0;entryDy=0;dashed=1;" edge="1" parent="1" source="19" target="15">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="52" value="GPIO Resp" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0284c7;strokeWidth=1.5;fontSize=9;exitX=1.0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.0;entryY=0.5;entryDx=0;entryDy=0;dashed=1;" edge="1" parent="1" source="23" target="15">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="53" value="APB Resp" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0284c7;strokeWidth=1.5;fontSize=9;exitX=1.0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.0;entryY=0.5;entryDx=0;entryDy=0;dashed=1;" edge="1" parent="1" source="27" target="15">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="54" value="DEF Resp" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0284c7;strokeWidth=1.5;fontSize=9;exitX=1.0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.0;entryY=0.5;entryDx=0;entryDy=0;dashed=1;" edge="1" parent="1" source="31" target="15">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="55" value="APB Timer" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#c2410c;strokeWidth=1.5;fontSize=9;exitX=1.0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="27" target="35">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="56" value="APB UART" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#c2410c;strokeWidth=1.5;fontSize=9;exitX=1.0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="27" target="39">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

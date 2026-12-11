@@ -52,7 +52,7 @@ module tb_hw_interrupt;
     end
 
     initial begin
-        $readmemh("Tests/test1/Test1.mem", MIPS.core.ROM.memory);
+        $readmemh("Tests/test1/Test1.mem", MIPS.u_flash.memory);
         #10000;
         if (interrupt_detected && MIPS.core.registers.registers[16][15:0] == 16'hD08E) begin
             $display("\n=======================================================");

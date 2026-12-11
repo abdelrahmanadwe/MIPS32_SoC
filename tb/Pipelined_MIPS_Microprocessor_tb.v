@@ -69,10 +69,10 @@ module Pipelined_MIPS_Microprocessor_tb();
 	initial begin
 		if ($value$plusargs("MEM_FILE=%s", test_file)) begin
 			$display("Loading memory file: %s", test_file);
-			$readmemh(test_file, MIPS.core.ROM.memory);
+			$readmemh(test_file, MIPS.u_flash.memory);
 		end else begin
 			$display("No MEM_FILE argument specified. Defaulting to Tests/test1/Test1.mem");
-			$readmemh("Tests/test1/Test1.mem", MIPS.core.ROM.memory);
+			$readmemh("Tests/test1/Test1.mem", MIPS.u_flash.memory);
 		end
 	end
 
